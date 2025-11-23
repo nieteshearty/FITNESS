@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Door Frame Curls</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;        
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 12px;     
+      transition: background 0.3s;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+    }
+
+    img {
+      width: 500px;            
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .exercise-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .exercise-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .placeholder {
+      width: 500px;
+      height: 300px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+    }
+
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .muscles-worked {
+      background: #e8f4fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .muscles-worked h3 {
+      color: #2196F3;
+      margin-bottom: 10px;
+    }
+
+    .muscles-worked ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .muscles-worked li {
+      margin-bottom: 5px;
+    }
+
+    .difficulty-level {
+      background: #d4edda;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #155724;
+    }
+
+    .safety-warning {
+      background: #fff3cd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: left;
+      border-left: 4px solid #ffc107;
+    }
+
+    .safety-warning h3 {
+      color: #856404;
+      margin-bottom: 10px;
+    }
+
+    .equipment-needed {
+      background: #e8f5e8;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .equipment-needed h3 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="my-btn" onclick="goBack()">Back</button>
+    
+    <!-- Image will be inserted here by JavaScript -->
+    <div id="imageContainer">
+      <div class="placeholder">
+        <p>Loading Door Frame Curls image...</p>
+      </div>
+    </div>
+    
+    <div class="exercise-title">Door Frame Curls</div>
+    
+    <div class="difficulty-level">
+      🟢 BEGINNER FRIENDLY - NO EQUIPMENT NEEDED 🟢
+    </div>
+
+    <div class="exercise-description">
+      <strong>Description:</strong> An innovative bodyweight exercise that uses a door frame as resistance to target your biceps and back muscles. This creative approach allows you to build arm strength without any weights or gym equipment.
+    </div>
+
+    <div class="equipment-needed">
+      <h3>🏠 Equipment Needed: Just a Sturdy Door Frame! 🏠</h3>
+      <p>No weights, no bands, no gym membership required</p>
+    </div>
+
+    <div class="exercise-description">
+      <strong>Instructions:</strong><br>
+      1. Stand facing a sturdy door frame<br>
+      2. Grab the door frame with both hands at chest height<br>
+      3. Step back slightly and lean your body weight away from the frame<br>
+      4. Keep your elbows close to your body and fixed in position<br>
+      5. Pull your chest toward the door frame by bending your elbows<br>
+      6. Squeeze your biceps hard at the peak of the contraction<br>
+      7. Slowly return to the starting position with control<br>
+      8. Repeat for desired repetitions
+    </div>
+
+    <div class="muscles-worked">
+      <h3>Muscles Worked:</h3>
+      <ul>
+        <li><strong>Primary:</strong> Biceps Brachii</li>
+        <li><strong>Secondary:</strong> Brachialis, Brachioradialis</li>
+        <li><strong>Stabilizers:</strong> Forearms, Shoulders, Core</li>
+        <li><strong>Supporting:</strong> Back Muscles (Latissimus Dorsi)</li>
+      </ul>
+    </div>
+
+    <div class="safety-warning">
+      <h3>⚠️ Important Safety Notice</h3>
+      <p><strong>Only use sturdy, well-installed door frames</strong><br>
+      • Test the door frame stability before beginning<br>
+      • Avoid hollow or weak door frames<br>
+      • Stop immediately if you hear any cracking sounds<br>
+      • Consider alternative exercises if your door frame seems unstable</p>
+    </div>
+
+    <div class="exercise-description">
+      <strong>Technique Tips:</strong><br>
+      • Adjust your distance from the door frame to change resistance<br>
+      • The farther you lean back, the more challenging the exercise<br>
+      • Keep your body in a straight line throughout the movement<br>
+      • Focus on squeezing your biceps at the top of each rep<br>
+      • Control the negative (lowering) portion of the movement<br>
+      • Keep your shoulders down and back - don't shrug them up<br>
+      • Breathe out as you pull toward the frame, in as you return
+    </div>
+
+    <div class="exercise-description">
+      <strong>Benefits:</strong><br>
+      • Builds biceps strength without any equipment<br>
+      • Can be performed anywhere with a door frame<br>
+      • Excellent for home workouts or travel<br>
+      • Develops functional pulling strength<br>
+      • Improves grip strength and forearm development<br>
+      • Scalable difficulty by adjusting body angle<br>
+      • Great for beginners learning proper biceps engagement
+    </div>
+
+    <div class="exercise-description">
+      <strong>Variations & Progressions:</strong><br>
+      • <strong>Single Arm:</strong> Perform one arm at a time for focused work<br>
+      • <strong>Wide Grip:</strong> Hands wider on frame targets different angles<br>
+      • <strong>Close Grip:</strong> Hands closer together increases biceps peak<br>
+      • <strong>Underhand Grip:</strong> Palms up for maximum biceps activation<br>
+      • <strong>Overhand Grip:</strong> Palms down for brachioradialis focus<br>
+      • <strong>Isometric Holds:</strong> Hold the peak contraction for 3-5 seconds<br>
+      • <strong>Drop Sets:</strong> Start far from frame and move closer each set
+    </div>
+
+    <div class="exercise-description">
+      <strong>Common Mistakes to Avoid:</strong><br>
+      • Using a weak or unstable door frame<br>
+      • Swinging your body to generate momentum<br>
+      • Letting your elbows flare out to the sides<br>
+      • Not going through full range of motion<br>
+      • Rushing through repetitions without control<br>
+      • Holding your breath during the movement<br>
+      • Shrugging shoulders up toward ears
+    </div>
+
+    <div class="exercise-description">
+      <strong>Workout Integration:</strong><br>
+      • <strong>Beginner:</strong> 3 sets of 8-12 reps, 2-3 times per week<br>
+      • <strong>Intermediate:</strong> 4 sets of 12-15 reps with varied grips<br>
+      • <strong>Advanced:</strong> Combine with other bodyweight arm exercises<br>
+      • <strong>Circuit Training:</strong> Include in full-body home workouts<br>
+      • <strong>Arm Day:</strong> Pair with push-ups and triceps exercises
+    </div>
+
+    <!-- Debug info -->
+    <div id="debugInfo" class="error-message" style="display: none;">
+      <!-- Debug information will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    // List of possible image paths to try
+    const imagePaths = [
+      '../assets/img/door_frame_curls.jpg',
+      '../assets/img/door_frame_curls.png',
+      '../assets/img/door_frame_curls.jpeg',
+      '../assets/img/door_frame_curl.jpg',
+      '../assets/img/doorframe_curls.jpg',
+      '../assets/img/door_curls.jpg',
+      'assets/img/door_frame_curls.jpg',
+      '../../assets/img/door_frame_curls.jpg',
+      './assets/img/door_frame_curls.jpg',
+      'door_frame_curls.jpg',
+      '../img/door_frame_curls.jpg',
+      '../../img/door_frame_curls.jpg',
+      '/assets/img/door_frame_curls.jpg',
+      '/img/door_frame_curls.jpg'
+    ];
+
+    function tryImagePaths() {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      let currentIndex = 0;
+      
+      function tryNextImage() {
+        if (currentIndex >= imagePaths.length) {
+          // All paths failed
+          showError('All image paths failed. Please check if the image file exists.');
+          return;
+        }
+        
+        const currentPath = imagePaths[currentIndex];
+        const img = new Image();
+        
+        img.onload = function() {
+          // Success - image loaded
+          imageContainer.innerHTML = '';
+          imageContainer.appendChild(img);
+          showSuccess('Image loaded successfully from: ' + currentPath);
+        };
+        
+        img.onerror = function() {
+          // This path failed, try next one
+          currentIndex++;
+          debugInfo.innerHTML = 'Trying: ' + currentPath + ' - Failed<br>' + debugInfo.innerHTML;
+          tryNextImage();
+        };
+        
+        img.src = currentPath;
+        img.alt = 'Door Frame Curls Exercise';
+        img.style.width = '500px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
+        
+        debugInfo.innerHTML = 'Trying: ' + currentPath + '<br>' + debugInfo.innerHTML;
+        debugInfo.style.display = 'block';
+      }
+      
+      tryNextImage();
+    }
+
+    function showError(message) {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      imageContainer.innerHTML = `
+        <div class="placeholder">
+          <p>Door Frame Curls Exercise<br><small>Image not available</small></p>
+        </div>
+      `;
+      
+      debugInfo.innerHTML = '<strong>Error:</strong> ' + message + 
+        '<br><br><strong>Tried paths:</strong><br>' + 
+        imagePaths.map(path => '• ' + path).join('<br>') +
+        '<br><br><strong>Solution:</strong> Make sure the image file "door_frame_curls.jpg" exists in your assets/img folder.';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+    }
+
+    function showSuccess(message) {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = '<strong>Success:</strong> ' + message;
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'success-message';
+    }
+
+    // Try to load image when page loads
+    window.addEventListener('load', function() {
+      tryImagePaths();
+    });
+
+    // Escape key to go back
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Also provide a way to manually reload images
+    function reloadImage() {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = 'Reloading images...';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+      tryImagePaths();
+    }
+
+    // Add reload button for testing
+    const reloadButton = document.createElement('button');
+    reloadButton.textContent = 'Reload Image';
+    reloadButton.className = 'my-btn';
+    reloadButton.style.background = '#007bff';
+    reloadButton.onclick = reloadImage;
+    reloadButton.onmouseover = function() { this.style.background = '#0056b3'; };
+    reloadButton.onmouseout = function() { this.style.background = '#007bff'; };
+    
+    document.querySelector('.container').insertBefore(reloadButton, document.getElementById('imageContainer'));
+  </script>
+</body>
+</html>

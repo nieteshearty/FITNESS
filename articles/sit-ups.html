@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sit-ups</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      padding: 25px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .exercise-description {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .content-wrapper {
+        flex-direction: row;
+      }
+      
+      .image-section {
+        flex: 1;
+      }
+      
+      .instructions {
+        flex: 1;
+      }
+    }
+
+    .image-container {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.02);
+    }
+
+    .instructions {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .steps {
+      list-style-type: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      margin-bottom: 15px;
+      padding-left: 40px;
+      position: relative;
+    }
+
+    .steps li:before {
+      content: counter(step-counter);
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .benefits {
+      margin-top: 20px;
+    }
+
+    .benefits h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .benefits ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .benefits li {
+      margin-bottom: 8px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .benefits li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .my-btn:active {
+      transform: translateY(0);
+    }
+
+    .difficulty {
+      display: inline-block;
+      background-color: #e1f5fe;
+      color: #0288d1;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .variations {
+      margin-top: 25px;
+      background-color: #fff8e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .variations h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .variation-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .variation-item:before {
+      content: "•";
+      color: #ff9800;
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .workout-tip {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .counter-section {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f0f8ff;
+      border-radius: 10px;
+    }
+
+    .counter-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 15px 0;
+    }
+
+    .counter-btn {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .counter-btn:hover {
+      background: #0b7dda;
+    }
+
+    .counter-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .common-mistakes {
+      margin-top: 25px;
+      background-color: #ffebee;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .common-mistakes h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .mistake-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .mistake-item:before {
+      content: "⚠";
+      color: #f44336;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .muscle-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+
+    .muscle-tag {
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timer-section {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #fff3e0;
+      border-radius: 10px;
+    }
+
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 15px 0;
+    }
+
+    .timer-btn {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .timer-btn:hover {
+      background: #f57c00;
+    }
+
+    .timer-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .challenge-section {
+      margin-top: 25px;
+      background-color: #e1f5fe;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .challenge-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .challenge-btn {
+      background: #00bcd4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 10px 0;
+      transition: all 0.3s;
+    }
+
+    .challenge-btn:hover {
+      background: #0097a7;
+      transform: translateY(-2px);
+    }
+
+    .safety-section {
+      margin-top: 25px;
+      background-color: #fff3e0;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .safety-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .safety-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .safety-item:before {
+      content: "🛡️";
+      position: absolute;
+      left: 0;
+    }
+
+    .alternatives-section {
+      margin-top: 25px;
+      background-color: #e8f5e9;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .alternatives-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .alternatives-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .alternatives-item:before {
+      content: "🔄";
+      position: absolute;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="my-btn" onclick="goBack()">
+        <span>←</span> Back to Exercises
+      </button>
+      <h1>Sit-ups</h1>
+      <p class="exercise-description">A classic core exercise that targets abdominal muscles while improving core strength and endurance.</p>
+      <span class="difficulty">Difficulty: Beginner to Intermediate</span>
+      
+      <div class="muscle-groups">
+        <span class="muscle-tag">Rectus Abdominis</span>
+        <span class="muscle-tag">Obliques</span>
+        <span class="muscle-tag">Hip Flexors</span>
+        <span class="muscle-tag">Transverse Abdominis</span>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="image-section">
+        <div class="image-container">
+          <img src="../assets/img/sit_up.jpg" alt="Sit-ups Exercise" onerror="handleImageError()">
+        </div>
+        
+        <div class="counter-section">
+          <h3>Sit-up Counter</h3>
+          <div class="counter-display" id="counter">0</div>
+          <div>
+            <button class="counter-btn" id="incrementBtn">+1 Rep</button>
+            <button class="counter-btn" id="resetCounterBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="timer-section">
+          <h3>Workout Timer</h3>
+          <div class="timer-display" id="timer">00:00</div>
+          <div>
+            <button class="timer-btn" id="startBtn">Start</button>
+            <button class="timer-btn" id="pauseBtn" disabled>Pause</button>
+            <button class="timer-btn" id="resetBtn">Reset</button>
+          </div>
+        </div>
+        
+        <div class="workout-tip">
+          <strong>Pro Tip:</strong> Focus on using your abdominal muscles to curl up, not pulling with your neck. Keep your movements controlled and avoid momentum.
+        </div>
+
+        <div class="challenge-section">
+          <h3>30-Day Core Challenge</h3>
+          <p>Start with 15 sit-ups daily and increase by 5 every 3 days!</p>
+          <button class="challenge-btn" onclick="startChallenge()">Start Challenge</button>
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h2>How to Perform Proper Sit-ups</h2>
+        <ol class="steps">
+          <li>Lie on your back with knees bent and feet flat on the floor</li>
+          <li>Place your hands behind your head or crossed on your chest</li>
+          <li>Engage your core muscles by pulling your belly button toward your spine</li>
+          <li>Slowly curl your upper body toward your knees, lifting your shoulder blades off the floor</li>
+          <li>Keep your chin slightly lifted and avoid pulling on your neck</li>
+          <li>Pause briefly at the top of the movement</li>
+          <li>Slowly lower yourself back to the starting position with control</li>
+          <li>Repeat for desired number of repetitions</li>
+        </ol>
+        
+        <div class="benefits">
+          <h3>Benefits of Sit-ups</h3>
+          <ul>
+            <li>Strengthens abdominal muscles and core</li>
+            <li>Improves core stability and posture</li>
+            <li>Enhances functional fitness for daily activities</li>
+            <li>No equipment required</li>
+            <li>Can be modified for different fitness levels</li>
+            <li>Improves athletic performance</li>
+            <li>Helps develop core endurance</li>
+          </ul>
+        </div>
+
+        <div class="safety-section">
+          <h3>Safety Considerations</h3>
+          <div class="safety-item">Avoid pulling on your neck with your hands</div>
+          <div class="safety-item">Keep movements controlled - don't use momentum</div>
+          <div class="safety-item">If you have back issues, consult a professional first</div>
+          <div class="safety-item">Focus on proper form over quantity</div>
+          <div class="safety-item">Stop if you feel any sharp pain in your back or neck</div>
+        </div>
+        
+        <div class="common-mistakes">
+          <h3>Common Mistakes to Avoid</h3>
+          <div class="mistake-item">Pulling on the neck with hands</div>
+          <div class="mistake-item">Using momentum instead of muscle control</div>
+          <div class="mistake-item">Arching the lower back excessively</div>
+          <div class="mistake-item">Not engaging the core throughout the movement</div>
+          <div class="mistake-item">Rushing through repetitions</div>
+          <div class="mistake-item">Holding breath during the exercise</div>
+        </div>
+
+        <div class="alternatives-section">
+          <h3>Safer Alternatives</h3>
+          <div class="alternatives-item">Crunches - Less strain on lower back</div>
+          <div class="alternatives-item">Reverse Crunches - Focus on lower abs</div>
+          <div class="alternatives-item">Planks - Excellent core stability exercise</div>
+          <div class="alternatives-item">Leg Raises - Targets lower abs with back support</div>
+          <div class="alternatives-item">Russian Twists - Works obliques and rotational strength</div>
+        </div>
+        
+        <div class="variations">
+          <h3>Sit-up Variations</h3>
+          <div class="variation-item">Standard Sit-ups - Basic variation with bent knees</div>
+          <div class="variation-item">Decline Sit-ups - Feet elevated for increased difficulty</div>
+          <div class="variation-item">Weighted Sit-ups - Hold weight plate for resistance</div>
+          <div class="variation-item">Twisting Sit-ups - Add oblique engagement</div>
+          <div class="variation-item">V-sit-ups - Combine sit-ups with leg lifts</div>
+          <div class="variation-item">Sit-up with Medicine Ball - Add rotational element</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Always maintain proper form to prevent injury. Consult a fitness professional if you're unsure about any exercise.</p>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function handleImageError() {
+      console.log("Image failed to load");
+      const img = document.querySelector('img');
+      img.alt = "Sit-ups Exercise - Image not available";
+      
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '100%';
+      placeholder.style.height = '300px';
+      placeholder.style.backgroundColor = '#f0f0f0';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.margin = '0 auto';
+      placeholder.style.borderRadius = '10px';
+      placeholder.innerHTML = '<p style="color: #666; font-size: 1.2rem;">Image not available</p>';
+      
+      img.replaceWith(placeholder);
+    }
+
+    // Sit-up counter functionality
+    let situpCount = 0;
+    const counterDisplay = document.getElementById('counter');
+    const incrementBtn = document.getElementById('incrementBtn');
+    const resetCounterBtn = document.getElementById('resetCounterBtn');
+
+    function updateCounterDisplay() {
+      counterDisplay.textContent = situpCount;
+    }
+
+    incrementBtn.addEventListener('click', () => {
+      situpCount++;
+      updateCounterDisplay();
+    });
+
+    resetCounterBtn.addEventListener('click', () => {
+      situpCount = 0;
+      updateCounterDisplay();
+    });
+
+    // Timer functionality
+    let timerInterval;
+    let seconds = 0;
+    let isRunning = false;
+    
+    const timerDisplay = document.getElementById('timer');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    
+    function updateTimerDisplay() {
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+      timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+    }
+    
+    function startTimer() {
+      if (!isRunning) {
+        isRunning = true;
+        timerInterval = setInterval(() => {
+          seconds++;
+          updateTimerDisplay();
+        }, 1000);
+        
+        startBtn.disabled = true;
+        pauseBtn.disabled = false;
+      }
+    }
+    
+    function pauseTimer() {
+      if (isRunning) {
+        isRunning = false;
+        clearInterval(timerInterval);
+        
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+      }
+    }
+    
+    function resetTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      seconds = 0;
+      updateTimerDisplay();
+      
+      startBtn.disabled = false;
+      pauseBtn.disabled = true;
+    }
+    
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    resetBtn.addEventListener('click', resetTimer);
+
+    function startChallenge() {
+      alert("30-Day Core Challenge Started!\n\nWeek 1: 15 sit-ups daily\nWeek 2: 25 sit-ups daily\nWeek 3: 35 sit-ups daily\nWeek 4: 45+ sit-ups daily\n\nRemember to focus on proper form and listen to your body!");
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+  </script>
+</body>
+</html>

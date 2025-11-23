@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Decline Push-ups</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;        
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 12px;     
+      transition: background 0.3s;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+    }
+
+    img {
+      width: 500px;            
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .exercise-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .exercise-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .placeholder {
+      width: 500px;
+      height: 300px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+    }
+
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .muscles-worked {
+      background: #e8f4fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .muscles-worked h3 {
+      color: #2196F3;
+      margin-bottom: 10px;
+    }
+
+    .muscles-worked ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .muscles-worked li {
+      margin-bottom: 5px;
+    }
+
+    .difficulty-level {
+      background: #fff3cd;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #856404;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .comparison-table th, .comparison-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    .comparison-table th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="my-btn" onclick="goBack()">Back</button>
+    
+    <!-- Image will be inserted here by JavaScript -->
+    <div id="imageContainer">
+      <div class="placeholder">
+        <p>Loading Decline Push-ups image...</p>
+      </div>
+    </div>
+    
+    <div class="exercise-title">Decline Push-ups</div>
+    
+    <div class="difficulty-level">
+      🟡 INTERMEDIATE TO ADVANCED - UPPER CHEST FOCUS 🟡
+    </div>
+
+    <div class="exercise-description">
+      <strong>Description:</strong> An advanced push-up variation where your feet are elevated on a bench, chair, or step. This position increases the resistance and shifts more emphasis to your upper chest and shoulders, making it significantly more challenging than regular push-ups.
+    </div>
+
+    <div class="exercise-description">
+      <strong>Instructions:</strong><br>
+      1. Place your feet on an elevated surface (bench, chair, or step)<br>
+      2. Assume a plank position with hands slightly wider than shoulder-width<br>
+      3. Keep your body in a straight line from head to heels<br>
+      4. Lower your chest toward the floor while maintaining a straight body<br>
+      5. Go as deep as possible while maintaining proper form<br>
+      6. Push through your palms to return to the starting position<br>
+      7. Keep your core tight throughout the entire movement<br>
+      8. Repeat for desired repetitions
+    </div>
+
+    <div class="muscles-worked">
+      <h3>Muscles Worked:</h3>
+      <ul>
+        <li><strong>Primary:</strong> Upper Chest (Clavicular Pectoralis)</li>
+        <li><strong>Secondary:</strong> Anterior Deltoids (Front Shoulders)</li>
+        <li><strong>Tertiary:</strong> Triceps, Core Muscles</li>
+        <li><strong>Stabilizers:</strong> Serratus Anterior, Rotator Cuff</li>
+      </ul>
+    </div>
+
+    <div class="exercise-description">
+      <strong>Technique Tips:</strong><br>
+      • The higher the elevation, the more challenging the exercise<br>
+      • Keep your elbows at a 45-degree angle to your body<br>
+      • Maintain a neutral spine - don't let your hips sag<br>
+      • Lower your chest between your hands, not forward of them<br>
+      • Breathe in as you lower, breathe out as you push up<br>
+      • Keep your neck in line with your spine<br>
+      • Start with a low elevation and gradually increase height
+    </div>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Push-up Variation</th>
+          <th>Difficulty</th>
+          <th>Primary Focus</th>
+          <th>% Bodyweight Lifted</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Incline Push-ups</td>
+          <td>Beginner</td>
+          <td>Lower Chest</td>
+          <td>40-50%</td>
+        </tr>
+        <tr>
+          <td>Regular Push-ups</td>
+          <td>Intermediate</td>
+          <td>Mid Chest</td>
+          <td>64%</td>
+        </tr>
+        <tr>
+          <td>Decline Push-ups</td>
+          <td>Advanced</td>
+          <td>Upper Chest</td>
+          <td>70-75%</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="exercise-description">
+      <strong>Benefits:</strong><br>
+      • Develops impressive upper chest definition<br>
+      • Increases overall pushing strength significantly<br>
+      • Builds shoulder stability and endurance<br>
+      • Enhances core strength and full-body coordination<br>
+      • Requires minimal equipment (just an elevated surface)<br>
+      • Progressively challenging - simply raise the elevation<br>
+      • Functional strength carryover to daily activities
+    </div>
+
+    <div class="exercise-description">
+      <strong>Equipment Options:</strong><br>
+      • <strong>Beginner:</strong> 6-12 inch step or low bench<br>
+      • <strong>Intermediate:</strong> Standard chair or coffee table<br>
+      • <strong>Advanced:</strong> High bench, couch, or bed<br>
+      • <strong>Elite:</strong> Wall or vertical surface (feet on wall)
+    </div>
+
+    <div class="exercise-description">
+      <strong>Safety Considerations:</strong><br>
+      • Ensure the elevated surface is stable and secure<br>
+      • Use a non-slip mat if performing on smooth floors<br>
+      • Keep wrists stacked under shoulders to prevent strain<br>
+      • Stop if you feel any shoulder or wrist pain<br>
+      • Maintain proper form over maximum repetitions<br>
+      • Warm up your shoulders and wrists before starting
+    </div>
+
+    <!-- Debug info -->
+    <div id="debugInfo" class="error-message" style="display: none;">
+      <!-- Debug information will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    // List of possible image paths to try
+    const imagePaths = [
+      '../assets/img/decline_push-ups.jpg',
+      '../assets/img/decline_push-ups.png',
+      '../assets/img/decline_push-ups.jpeg',
+      '../assets/img/decline_push-up.jpg',
+      '../assets/img/decline_pushups.jpg',
+      '../assets/img/decline_pushup.jpg',
+      'assets/img/decline_push-ups.jpg',
+      '../../assets/img/decline_push-ups.jpg',
+      './assets/img/decline_push-ups.jpg',
+      'decline_push-ups.jpg',
+      '../img/decline_push-ups.jpg',
+      '../../img/decline_push-ups.jpg',
+      '/assets/img/decline_push-ups.jpg',
+      '/img/decline_push-ups.jpg'
+    ];
+
+    function tryImagePaths() {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      let currentIndex = 0;
+      
+      function tryNextImage() {
+        if (currentIndex >= imagePaths.length) {
+          // All paths failed
+          showError('All image paths failed. Please check if the image file exists.');
+          return;
+        }
+        
+        const currentPath = imagePaths[currentIndex];
+        const img = new Image();
+        
+        img.onload = function() {
+          // Success - image loaded
+          imageContainer.innerHTML = '';
+          imageContainer.appendChild(img);
+          showSuccess('Image loaded successfully from: ' + currentPath);
+        };
+        
+        img.onerror = function() {
+          // This path failed, try next one
+          currentIndex++;
+          debugInfo.innerHTML = 'Trying: ' + currentPath + ' - Failed<br>' + debugInfo.innerHTML;
+          tryNextImage();
+        };
+        
+        img.src = currentPath;
+        img.alt = 'Decline Push-ups Exercise';
+        img.style.width = '500px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
+        
+        debugInfo.innerHTML = 'Trying: ' + currentPath + '<br>' + debugInfo.innerHTML;
+        debugInfo.style.display = 'block';
+      }
+      
+      tryNextImage();
+    }
+
+    function showError(message) {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      imageContainer.innerHTML = `
+        <div class="placeholder">
+          <p>Decline Push-ups Exercise<br><small>Image not available</small></p>
+        </div>
+      `;
+      
+      debugInfo.innerHTML = '<strong>Error:</strong> ' + message + 
+        '<br><br><strong>Tried paths:</strong><br>' + 
+        imagePaths.map(path => '• ' + path).join('<br>') +
+        '<br><br><strong>Solution:</strong> Make sure the image file "decline_push-ups.jpg" exists in your assets/img folder.';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+    }
+
+    function showSuccess(message) {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = '<strong>Success:</strong> ' + message;
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'success-message';
+    }
+
+    // Try to load image when page loads
+    window.addEventListener('load', function() {
+      tryImagePaths();
+    });
+
+    // Escape key to go back
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Also provide a way to manually reload images
+    function reloadImage() {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = 'Reloading images...';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+      tryImagePaths();
+    }
+
+    // Add reload button for testing
+    const reloadButton = document.createElement('button');
+    reloadButton.textContent = 'Reload Image';
+    reloadButton.className = 'my-btn';
+    reloadButton.style.background = '#007bff';
+    reloadButton.onclick = reloadImage;
+    reloadButton.onmouseover = function() { this.style.background = '#0056b3'; };
+    reloadButton.onmouseout = function() { this.style.background = '#007bff'; };
+    
+    document.querySelector('.container').insertBefore(reloadButton, document.getElementById('imageContainer'));
+  </script>
+</body>
+</html>

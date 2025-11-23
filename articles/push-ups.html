@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Push-ups</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      padding: 25px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .exercise-description {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .content-wrapper {
+        flex-direction: row;
+      }
+      
+      .image-section {
+        flex: 1;
+      }
+      
+      .instructions {
+        flex: 1;
+      }
+    }
+
+    .image-container {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.02);
+    }
+
+    .instructions {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .steps {
+      list-style-type: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      margin-bottom: 15px;
+      padding-left: 40px;
+      position: relative;
+    }
+
+    .steps li:before {
+      content: counter(step-counter);
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .benefits {
+      margin-top: 20px;
+    }
+
+    .benefits h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .benefits ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .benefits li {
+      margin-bottom: 8px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .benefits li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .my-btn:active {
+      transform: translateY(0);
+    }
+
+    .difficulty {
+      display: inline-block;
+      background-color: #e1f5fe;
+      color: #0288d1;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .variations {
+      margin-top: 25px;
+      background-color: #fff8e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .variations h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .variation-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .variation-item:before {
+      content: "•";
+      color: #ff9800;
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .workout-tip {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .counter-section {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f0f8ff;
+      border-radius: 10px;
+    }
+
+    .counter-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 15px 0;
+    }
+
+    .counter-btn {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .counter-btn:hover {
+      background: #0b7dda;
+    }
+
+    .counter-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .common-mistakes {
+      margin-top: 25px;
+      background-color: #ffebee;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .common-mistakes h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .mistake-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .mistake-item:before {
+      content: "⚠";
+      color: #f44336;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .muscle-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .muscle-tag {
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .progress-section {
+      margin-top: 25px;
+      background-color: #f3e5f5;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .progress-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .progress-input {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .progress-input input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .progress-input button {
+      background: #9c27b0;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .progress-list {
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    .progress-item {
+      padding: 8px;
+      border-bottom: 1px solid #e1bee7;
+      display: flex;
+      justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="my-btn" onclick="goBack()">
+        <span>←</span> Back to Exercises
+      </button>
+      <h1>Push-ups</h1>
+      <p class="exercise-description">A fundamental bodyweight exercise that builds upper body strength and core stability.</p>
+      <span class="difficulty">Difficulty: Beginner to Advanced</span>
+      
+      <div class="muscle-groups">
+        <span class="muscle-tag">Chest</span>
+        <span class="muscle-tag">Triceps</span>
+        <span class="muscle-tag">Shoulders</span>
+        <span class="muscle-tag">Core</span>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="image-section">
+        <div class="image-container">
+          <img src="../assets/img/push-ups.jpg" alt="Push-ups Exercise" onerror="handleImageError()">
+        </div>
+        
+        <div class="counter-section">
+          <h3>Push-up Counter</h3>
+          <div class="counter-display" id="counter">0</div>
+          <div>
+            <button class="counter-btn" id="incrementBtn">+1 Rep</button>
+            <button class="counter-btn" id="resetCounterBtn">Reset</button>
+          </div>
+        </div>
+        
+        <div class="workout-tip">
+          <strong>Pro Tip:</strong> Focus on maintaining a straight body line throughout the movement. Quality reps are more important than quantity!
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h2>How to Perform Perfect Push-ups</h2>
+        <ol class="steps">
+          <li>Start in a high plank position with hands slightly wider than shoulder-width</li>
+          <li>Keep your body in a straight line from head to heels</li>
+          <li>Engage your core and glutes to maintain stability</li>
+          <li>Lower your body by bending your elbows, keeping them at a 45-degree angle</li>
+          <li>Descend until your chest is about an inch from the floor</li>
+          <li>Push through your palms to return to the starting position</li>
+          <li>Fully extend your arms at the top without locking your elbows</li>
+        </ol>
+        
+        <div class="benefits">
+          <h3>Benefits of Push-ups</h3>
+          <ul>
+            <li>Builds upper body strength and muscle</li>
+            <li>Improves core stability and posture</li>
+            <li>Enhances cardiovascular health</li>
+            <li>No equipment required - do them anywhere</li>
+            <li>Can be modified for all fitness levels</li>
+            <li>Engages multiple muscle groups simultaneously</li>
+          </ul>
+        </div>
+        
+        <div class="common-mistakes">
+          <h3>Common Mistakes to Avoid</h3>
+          <div class="mistake-item">Sagging hips - Keep your core engaged</div>
+          <div class="mistake-item">Flaring elbows out too wide</div>
+          <div class="mistake-item">Not going through full range of motion</div>
+          <div class="mistake-item">Dropping head or looking up</div>
+          <div class="mistake-item">Rushing through repetitions</div>
+        </div>
+        
+        <div class="variations">
+          <h3>Push-up Variations</h3>
+          <div class="variation-item">Incline Push-ups - Easier variation using elevated surface</div>
+          <div class="variation-item">Decline Push-ups - More challenging with feet elevated</div>
+          <div class="variation-item">Diamond Push-ups - Targets triceps with close hand position</div>
+          <div class="variation-item">Wide Grip Push-ups - Emphasizes chest muscles</div>
+          <div class="variation-item">Plyometric Push-ups - Explosive movement for power</div>
+          <div class="variation-item">One-arm Push-ups - Advanced unilateral variation</div>
+        </div>
+
+        <div class="progress-section">
+          <h3>Track Your Progress</h3>
+          <div class="progress-input">
+            <input type="number" id="progressInput" placeholder="Enter today's max reps">
+            <button id="saveProgressBtn">Save</button>
+          </div>
+          <div class="progress-list" id="progressList">
+            <!-- Progress items will be added here -->
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Always maintain proper form to prevent injury. Consult a fitness professional if you're unsure about any exercise.</p>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function handleImageError() {
+      console.log("Image failed to load");
+      const img = document.querySelector('img');
+      img.alt = "Push-ups Exercise - Image not available";
+      
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '100%';
+      placeholder.style.height = '300px';
+      placeholder.style.backgroundColor = '#f0f0f0';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.margin = '0 auto';
+      placeholder.style.borderRadius = '10px';
+      placeholder.innerHTML = '<p style="color: #666; font-size: 1.2rem;">Image not available</p>';
+      
+      img.replaceWith(placeholder);
+    }
+
+    // Push-up counter functionality
+    let pushupCount = 0;
+    const counterDisplay = document.getElementById('counter');
+    const incrementBtn = document.getElementById('incrementBtn');
+    const resetCounterBtn = document.getElementById('resetCounterBtn');
+
+    function updateCounterDisplay() {
+      counterDisplay.textContent = pushupCount;
+    }
+
+    incrementBtn.addEventListener('click', () => {
+      pushupCount++;
+      updateCounterDisplay();
+    });
+
+    resetCounterBtn.addEventListener('click', () => {
+      pushupCount = 0;
+      updateCounterDisplay();
+    });
+
+    // Progress tracking functionality
+    const progressInput = document.getElementById('progressInput');
+    const saveProgressBtn = document.getElementById('saveProgressBtn');
+    const progressList = document.getElementById('progressList');
+
+    function saveProgress() {
+      const reps = parseInt(progressInput.value);
+      if (isNaN(reps) || reps <= 0) {
+        alert('Please enter a valid number of reps');
+        return;
+      }
+
+      const today = new Date().toLocaleDateString();
+      const progressItem = document.createElement('div');
+      progressItem.className = 'progress-item';
+      progressItem.innerHTML = `
+        <span>${today}</span>
+        <span><strong>${reps}</strong> reps</span>
+      `;
+      
+      progressList.prepend(progressItem);
+      progressInput.value = '';
+      
+      // Keep only last 5 entries
+      if (progressList.children.length > 5) {
+        progressList.removeChild(progressList.lastChild);
+      }
+    }
+
+    saveProgressBtn.addEventListener('click', saveProgress);
+    progressInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        saveProgress();
+      }
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Users | RM's FITSPHERE</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #d4b96a; /* Khaki */
+        display: flex;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        width: 240px;
+        background-color: #1e1e1e;
+        color: white;
+        height: 100vh;
+        padding: 30px 20px;
+        position: fixed;
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        font-size: 22px;
+    }
+
+    .sidebar a {
+        display: block;
+        padding: 12px;
+        margin: 8px 0;
+        background-color: #333;
+        border-radius: 5px;
+        color: white;
+        text-decoration: none;
+        font-size: 15px;
+        transition: 0.2s ease;
+    }
+
+    .sidebar a:hover {
+        background-color: #555;
+    }
+
+    /* MAIN */
+    .main {
+        margin-left: 260px;
+        padding: 25px;
+        width: 100%;
+    }
+
+    .header {
+        background-color: #1e1e1e;
+        color: #c3b091;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+    }
+
+    .header h1 {
+        margin: 0;
+    }
+
+    /* FORM */
+    .form-box {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        margin-bottom: 30px;
+    }
+
+    .form-box input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        border: 1px solid #777;
+    }
+
+    .btn-submit {
+        padding: 12px 18px;
+        background-color: #1e1e1e;
+        color: #d4b96a;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.2s;
+    }
+
+    .btn-submit:hover {
+        background-color: #333;
+    }
+
+    /* TABLE */
+    table {
+        width: 100%;
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        border-collapse: collapse;
+        overflow: hidden;
+    }
+
+    table th {
+        background-color: #1e1e1e;
+        color: #d4b96a;
+        padding: 15px;
+        text-align: left;
+    }
+
+    table td {
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .btn-edit,
+    .btn-delete {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 14px;
+    }
+
+    .btn-edit {
+        background-color: #333;
+        color: white;
+    }
+
+    .btn-delete {
+        background-color: #8b0000;
+        color: white;
+    }
+
+    .btn-edit:hover {
+        background-color: #555;
+    }
+
+    .btn-delete:hover {
+        background-color: #a00000;
+    }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>RM's FITSPHERE</h2>
+    <a href="admin_dashboard.html">Dashboard</a>
+    <a href="admin_users.html">Users</a>
+    <a href="admin_workouts.html">Workout Programs</a>
+    <a href="admin_nutrition.html">Nutrition Plans</a>
+    <a href="login.html">Logout</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <div class="header">
+        <h1>Admin Users Management</h1>
+        <p>Add, edit, or remove admin users.</p>
+    </div>
+
+    <!-- ADD USER FORM -->
+    <div class="form-box">
+        <h2>Add New Admin User</h2>
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button class="btn-submit" onclick="addUser()">Add User</button>
+    </div>
+
+    <!-- USERS TABLE -->
+    <h2>Existing Admin Users</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Password</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="usersTable">
+            <!-- Users will appear here -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+    // Temporary storage for admin users
+    let adminUsers = [
+        { username: "admin", password: "fit123" }
+    ];
+
+    function renderUsers() {
+        const table = document.getElementById('usersTable');
+        table.innerHTML = '';
+        adminUsers.forEach((user, index) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${user.username}</td>
+                <td>${user.password}</td>
+                <td>
+                    <button class="btn-edit" onclick="editUser(${index})">Edit</button>
+                    <button class="btn-delete" onclick="deleteUser(${index})">Delete</button>
+                </td>
+            `;
+            table.appendChild(row);
+        });
+    }
+
+    function addUser() {
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+        if(username && password){
+            adminUsers.push({ username, password });
+            renderUsers();
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        } else {
+            alert("Please fill out both fields.");
+        }
+    }
+
+    function deleteUser(index){
+        if(confirm("Are you sure you want to delete this user?")){
+            adminUsers.splice(index,1);
+            renderUsers();
+        }
+    }
+
+    function editUser(index){
+        const newUsername = prompt("Enter new username:", adminUsers[index].username);
+        const newPassword = prompt("Enter new password:", adminUsers[index].password);
+        if(newUsername && newPassword){
+            adminUsers[index] = { username: newUsername, password: newPassword };
+            renderUsers();
+        }
+    }
+
+    // Initial render
+    renderUsers();
+</script>
+
+</body>

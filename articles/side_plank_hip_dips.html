@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Side Plank Hip Dips</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      padding: 25px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+
+    .exercise-description {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .content-wrapper {
+        flex-direction: row;
+      }
+      
+      .image-section {
+        flex: 1;
+      }
+      
+      .instructions {
+        flex: 1;
+      }
+    }
+
+    .image-container {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.02);
+    }
+
+    .instructions {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .steps {
+      list-style-type: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      margin-bottom: 15px;
+      padding-left: 40px;
+      position: relative;
+    }
+
+    .steps li:before {
+      content: counter(step-counter);
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .benefits {
+      margin-top: 20px;
+    }
+
+    .benefits h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .benefits ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .benefits li {
+      margin-bottom: 8px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .benefits li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .my-btn:active {
+      transform: translateY(0);
+    }
+
+    .difficulty {
+      display: inline-block;
+      background-color: #e1f5fe;
+      color: #0288d1;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .variations {
+      margin-top: 25px;
+      background-color: #fff8e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .variations h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .variation-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .variation-item:before {
+      content: "•";
+      color: #ff9800;
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .workout-tip {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .counter-section {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f0f8ff;
+      border-radius: 10px;
+    }
+
+    .counter-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 15px 0;
+    }
+
+    .counter-btn {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .counter-btn:hover {
+      background: #0b7dda;
+    }
+
+    .counter-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .common-mistakes {
+      margin-top: 25px;
+      background-color: #ffebee;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .common-mistakes h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .mistake-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .mistake-item:before {
+      content: "⚠";
+      color: #f44336;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .muscle-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+
+    .muscle-tag {
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timer-section {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #fff3e0;
+      border-radius: 10px;
+    }
+
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 15px 0;
+    }
+
+    .timer-btn {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .timer-btn:hover {
+      background: #f57c00;
+    }
+
+    .timer-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .challenge-section {
+      margin-top: 25px;
+      background-color: #e1f5fe;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .challenge-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .challenge-btn {
+      background: #00bcd4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 10px 0;
+      transition: all 0.3s;
+    }
+
+    .challenge-btn:hover {
+      background: #0097a7;
+      transform: translateY(-2px);
+    }
+
+    .side-indicator {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .side-btn {
+      background: #9c27b0;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .side-btn.active {
+      background: #7b1fa2;
+      transform: scale(1.05);
+    }
+
+    .side-btn:hover {
+      background: #8e24aa;
+    }
+
+    .progression-section {
+      margin-top: 25px;
+      background-color: #f3e5f5;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .progression-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .progression-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .progression-item:before {
+      content: "🔄";
+      position: absolute;
+      left: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="my-btn" onclick="goBack()">
+        <span>←</span> Back to Exercises
+      </button>
+      <h1>Side Plank Hip Dips</h1>
+      <p class="exercise-description">A dynamic core exercise that targets obliques while improving lateral stability and hip control.</p>
+      <span class="difficulty">Difficulty: Intermediate</span>
+      
+      <div class="muscle-groups">
+        <span class="muscle-tag">Obliques</span>
+        <span class="muscle-tag">Transverse Abdominis</span>
+        <span class="muscle-tag">Hip Abductors</span>
+        <span class="muscle-tag">Quadratus Lumborum</span>
+        <span class="muscle-tag">Shoulder Stabilizers</span>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="image-section">
+        <div class="image-container">
+          <img src="../assets/img/side_plank_with_hip_dips.jpg" alt="Side Plank Hip Dips Exercise" onerror="handleImageError()">
+        </div>
+        
+        <div class="side-indicator">
+          <button class="side-btn active" id="leftSideBtn">Left Side</button>
+          <button class="side-btn" id="rightSideBtn">Right Side</button>
+        </div>
+        
+        <div class="counter-section">
+          <h3>Hip Dip Counter</h3>
+          <div class="counter-display" id="counter">0</div>
+          <div>
+            <button class="counter-btn" id="incrementBtn">+1 Dip</button>
+            <button class="counter-btn" id="resetCounterBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="timer-section">
+          <h3>Side Plank Timer</h3>
+          <div class="timer-display" id="timer">00:00</div>
+          <div>
+            <button class="timer-btn" id="startBtn">Start</button>
+            <button class="timer-btn" id="pauseBtn" disabled>Pause</button>
+            <button class="timer-btn" id="resetBtn">Reset</button>
+          </div>
+        </div>
+        
+        <div class="workout-tip">
+          <strong>Pro Tip:</strong> Focus on controlled movements - lower your hips slowly and use your obliques to lift back up. Avoid rushing the dips!
+        </div>
+
+        <div class="challenge-section">
+          <h3>30-Day Oblique Challenge</h3>
+          <p>Start with 10 dips per side daily and increase by 2 every 3 days!</p>
+          <button class="challenge-btn" onclick="startChallenge()">Start Challenge</button>
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h2>How to Perform Side Plank Hip Dips</h2>
+        <ol class="steps">
+          <li>Start in a side plank position on your forearm</li>
+          <li>Stack your feet on top of each other (or stagger for stability)</li>
+          <li>Ensure your elbow is directly under your shoulder</li>
+          <li>Lift your hips to create a straight line from head to feet</li>
+          <li>Slowly lower your hips toward the floor without touching it</li>
+          <li>Engage your obliques to lift your hips back to starting position</li>
+          <li>Repeat for desired repetitions, then switch sides</li>
+        </ol>
+        
+        <div class="benefits">
+          <h3>Benefits of Side Plank Hip Dips</h3>
+          <ul>
+            <li>Strengthens obliques and deep core muscles</li>
+            <li>Improves lateral stability and balance</li>
+            <li>Enhances hip control and mobility</li>
+            <li>Reduces risk of lower back pain</li>
+            <li>No equipment required</li>
+            <li>Improves athletic performance in rotational sports</li>
+            <li>Helps create defined waist muscles</li>
+          </ul>
+        </div>
+
+        <div class="progression-section">
+          <h3>Exercise Progression</h3>
+          <div class="progression-item">Beginner: Side plank hold (no dips)</div>
+          <div class="progression-item">Intermediate: Side plank with hip dips</div>
+          <div class="progression-item">Advanced: Side plank with hip dips and leg lift</div>
+          <div class="progression-item">Expert: Side plank with hip dips and rotation</div>
+        </div>
+        
+        <div class="common-mistakes">
+          <h3>Common Mistakes to Avoid</h3>
+          <div class="mistake-item">Letting hips collapse instead of controlled lowering</div>
+          <div class="mistake-item">Rushing through the movement</div>
+          <div class="mistake-item">Shoulder not aligned with elbow</div>
+          <div class="mistake-item">Head dropping or looking up</div>
+          <div class="mistake-item">Hips rotating forward or backward</div>
+          <div class="mistake-item">Holding breath during the exercise</div>
+        </div>
+        
+        <div class="variations">
+          <h3>Side Plank Variations</h3>
+          <div class="variation-item">Forearm Side Plank - Standard position on forearm</div>
+          <div class="variation-item">Straight Arm Side Plank - On hand instead of forearm</div>
+          <div class="variation-item">Side Plank with Leg Lift - Add leg abduction for glute work</div>
+          <div class="variation-item">Side Plank with Rotation - Add thoracic rotation</div>
+          <div class="variation-item">Side Plank Reach Through - Add shoulder mobility component</div>
+          <div class="variation-item">Weighted Side Plank - Hold weight for extra resistance</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Always maintain proper form to prevent injury. Consult a fitness professional if you're unsure about any exercise.</p>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function handleImageError() {
+      console.log("Image failed to load");
+      const img = document.querySelector('img');
+      img.alt = "Side Plank Hip Dips Exercise - Image not available";
+      
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '100%';
+      placeholder.style.height = '300px';
+      placeholder.style.backgroundColor = '#f0f0f0';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.margin = '0 auto';
+      placeholder.style.borderRadius = '10px';
+      placeholder.innerHTML = '<p style="color: #666; font-size: 1.2rem;">Image not available</p>';
+      
+      img.replaceWith(placeholder);
+    }
+
+    // Side selection functionality
+    const leftSideBtn = document.getElementById('leftSideBtn');
+    const rightSideBtn = document.getElementById('rightSideBtn');
+
+    leftSideBtn.addEventListener('click', () => {
+      leftSideBtn.classList.add('active');
+      rightSideBtn.classList.remove('active');
+    });
+
+    rightSideBtn.addEventListener('click', () => {
+      rightSideBtn.classList.add('active');
+      leftSideBtn.classList.remove('active');
+    });
+
+    // Hip Dip counter functionality
+    let dipCount = 0;
+    const counterDisplay = document.getElementById('counter');
+    const incrementBtn = document.getElementById('incrementBtn');
+    const resetCounterBtn = document.getElementById('resetCounterBtn');
+
+    function updateCounterDisplay() {
+      counterDisplay.textContent = dipCount;
+    }
+
+    incrementBtn.addEventListener('click', () => {
+      dipCount++;
+      updateCounterDisplay();
+    });
+
+    resetCounterBtn.addEventListener('click', () => {
+      dipCount = 0;
+      updateCounterDisplay();
+    });
+
+    // Timer functionality
+    let timerInterval;
+    let seconds = 0;
+    let isRunning = false;
+    
+    const timerDisplay = document.getElementById('timer');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    
+    function updateTimerDisplay() {
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = seconds % 60;
+      timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+    }
+    
+    function startTimer() {
+      if (!isRunning) {
+        isRunning = true;
+        timerInterval = setInterval(() => {
+          seconds++;
+          updateTimerDisplay();
+        }, 1000);
+        
+        startBtn.disabled = true;
+        pauseBtn.disabled = false;
+      }
+    }
+    
+    function pauseTimer() {
+      if (isRunning) {
+        isRunning = false;
+        clearInterval(timerInterval);
+        
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+      }
+    }
+    
+    function resetTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      seconds = 0;
+      updateTimerDisplay();
+      
+      startBtn.disabled = false;
+      pauseBtn.disabled = true;
+    }
+    
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    resetBtn.addEventListener('click', resetTimer);
+
+    function startChallenge() {
+      alert("30-Day Oblique Challenge Started!\n\nWeek 1: 10 dips per side daily\nWeek 2: 15 dips per side daily\nWeek 3: 20 dips per side daily\nWeek 4: 25+ dips per side daily\n\nRemember to work both sides equally!");
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+  </script>
+</body>
+</html>

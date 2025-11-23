@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Star Jumps</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      padding: 25px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .exercise-description {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .content-wrapper {
+        flex-direction: row;
+      }
+      
+      .image-section {
+        flex: 1;
+      }
+      
+      .instructions {
+        flex: 1;
+      }
+    }
+
+    .image-container {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.02);
+    }
+
+    .instructions {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .steps {
+      list-style-type: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      margin-bottom: 15px;
+      padding-left: 40px;
+      position: relative;
+    }
+
+    .steps li:before {
+      content: counter(step-counter);
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .benefits {
+      margin-top: 20px;
+    }
+
+    .benefits h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .benefits ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .benefits li {
+      margin-bottom: 8px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .benefits li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .my-btn:active {
+      transform: translateY(0);
+    }
+
+    .difficulty {
+      display: inline-block;
+      background-color: #e1f5fe;
+      color: #0288d1;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .variations {
+      margin-top: 25px;
+      background-color: #fff8e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .variations h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .variation-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .variation-item:before {
+      content: "•";
+      color: #ff9800;
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .workout-tip {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .counter-section {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #f0f8ff;
+      border-radius: 10px;
+    }
+
+    .counter-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 15px 0;
+    }
+
+    .counter-btn {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .counter-btn:hover {
+      background: #0b7dda;
+    }
+
+    .counter-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .common-mistakes {
+      margin-top: 25px;
+      background-color: #ffebee;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .common-mistakes h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .mistake-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .mistake-item:before {
+      content: "⚠";
+      color: #f44336;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .muscle-groups {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      justify-content: center;
+    }
+
+    .muscle-tag {
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .timer-section {
+      text-align: center;
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #fff3e0;
+      border-radius: 10px;
+    }
+
+    .timer-display {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 15px 0;
+    }
+
+    .timer-btn {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin: 0 5px;
+      transition: background 0.3s;
+    }
+
+    .timer-btn:hover {
+      background: #f57c00;
+    }
+
+    .timer-btn:disabled {
+      background: #cccccc;
+      cursor: not-allowed;
+    }
+
+    .challenge-section {
+      margin-top: 25px;
+      background-color: #e1f5fe;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .challenge-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .challenge-btn {
+      background: #00bcd4;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 10px 0;
+      transition: all 0.3s;
+    }
+
+    .challenge-btn:hover {
+      background: #0097a7;
+      transform: translateY(-2px);
+    }
+
+    .cardio-section {
+      margin-top: 25px;
+      background-color: #e8f5e9;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .cardio-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .cardio-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .cardio-item:before {
+      content: "❤️";
+      position: absolute;
+      left: 0;
+    }
+
+    .progression-section {
+      margin-top: 25px;
+      background-color: #f3e5f5;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .progression-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .progression-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .progression-item:before {
+      content: "📈";
+      position: absolute;
+      left: 0;
+    }
+
+    .interval-section {
+      margin-top: 25px;
+      background-color: #fff3e0;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .interval-section h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .interval-controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 15px 0;
+      flex-wrap: wrap;
+    }
+
+    .interval-btn {
+      background: #9c27b0;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.3s;
+    }
+
+    .interval-btn.active {
+      background: #7b1fa2;
+      transform: scale(1.05);
+    }
+
+    .interval-btn:hover {
+      background: #8e24aa;
+    }
+
+    .animation-demo {
+      text-align: center;
+      margin: 20px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+    }
+
+    .star-animation {
+      font-size: 3rem;
+      animation: starJump 2s infinite;
+      display: inline-block;
+    }
+
+    @keyframes starJump {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        content: "⭐";
+      }
+      25% {
+        transform: scale(1.2) rotate(-10deg);
+        content: "💫";
+      }
+      50% {
+        transform: scale(1.5) rotate(0deg);
+        content: "🌟";
+      }
+      75% {
+        transform: scale(1.2) rotate(10deg);
+        content: "💫";
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="my-btn" onclick="goBack()">
+        <span>←</span> Back to Exercises
+      </button>
+      <h1>Star Jumps</h1>
+      <p class="exercise-description">A dynamic plyometric exercise that boosts cardiovascular fitness while working multiple muscle groups simultaneously.</p>
+      <span class="difficulty">Difficulty: Beginner to Intermediate</span>
+      
+      <div class="muscle-groups">
+        <span class="muscle-tag">Cardiovascular</span>
+        <span class="muscle-tag">Legs</span>
+        <span class="muscle-tag">Shoulders</span>
+        <span class="muscle-tag">Core</span>
+        <span class="muscle-tag">Glutes</span>
+      </div>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="image-section">
+        <div class="image-container">
+          <img src="../assets/img/star_jumps.jpg" alt="Star Jumps Exercise" onerror="handleImageError()">
+        </div>
+
+        <div class="animation-demo">
+          <div class="star-animation">⭐</div>
+          <p style="margin-top: 10px; color: #666;">Star Jump Motion</p>
+        </div>
+        
+        <div class="counter-section">
+          <h3>Jump Counter</h3>
+          <div class="counter-display" id="counter">0</div>
+          <div>
+            <button class="counter-btn" id="incrementBtn">+10 Jumps</button>
+            <button class="counter-btn" id="resetCounterBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="timer-section">
+          <h3>Interval Timer</h3>
+          <div class="timer-display" id="timer">00:30</div>
+          <div>
+            <button class="timer-btn" id="startBtn">Start</button>
+            <button class="timer-btn" id="pauseBtn" disabled>Pause</button>
+            <button class="timer-btn" id="resetBtn">Reset</button>
+          </div>
+        </div>
+
+        <div class="interval-section">
+          <h3>Workout Intervals</h3>
+          <div class="interval-controls">
+            <button class="interval-btn active" data-time="30">30s Work</button>
+            <button class="interval-btn" data-time="45">45s Work</button>
+            <button class="interval-btn" data-time="60">60s Work</button>
+          </div>
+          <p style="color: #666; font-size: 0.9rem;">Select your work interval duration</p>
+        </div>
+        
+        <div class="workout-tip">
+          <strong>Pro Tip:</strong> Land softly with bent knees to reduce impact on your joints. Focus on explosive power during the jump and controlled landing.
+        </div>
+
+        <div class="challenge-section">
+          <h3>30-Day Cardio Challenge</h3>
+          <p>Start with 3 sets of 30 seconds and gradually increase duration!</p>
+          <button class="challenge-btn" onclick="startChallenge()">Start Challenge</button>
+        </div>
+
+        <div class="cardio-section">
+          <h3>Cardiovascular Benefits</h3>
+          <div class="cardio-item">Improves heart health and endurance</div>
+          <div class="cardio-item">Burns calories efficiently</div>
+          <div class="cardio-item">Boosts metabolism</div>
+          <div class="cardio-item">Enhances lung capacity</div>
+          <div class="cardio-item">Improves circulation</div>
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h2>How to Perform Star Jumps</h2>
+        <ol class="steps">
+          <li>Stand with feet together and arms at your sides</li>
+          <li>Bend your knees slightly into a quarter squat position</li>
+          <li>Explosively jump upward, spreading your legs wider than shoulder-width</li>
+          <li>Simultaneously raise your arms out and up to form a star shape</li>
+          <li>Reach your arms overhead or out to the sides at shoulder height</li>
+          <li>At the peak of your jump, your body should resemble a star</li>
+          <li>Land softly with knees bent, bringing feet together and arms back to sides</li>
+          <li>Immediately prepare for the next repetition</li>
+          <li>Maintain a steady rhythm and breathing pattern</li>
+        </ol>
+        
+        <div class="benefits">
+          <h3>Benefits of Star Jumps</h3>
+          <ul>
+            <li>Excellent cardiovascular workout</li>
+            <li>Full-body muscle engagement</li>
+            <li>Improves coordination and agility</li>
+            <li>No equipment required</li>
+            <li>Can be done in small spaces</li>
+            <li>Boosts metabolic rate</li>
+            <li>Improves bone density</li>
+            <li>Enhances athletic performance</li>
+          </ul>
+        </div>
+
+        <div class="progression-section">
+          <h3>Exercise Progression</h3>
+          <div class="progression-item">Beginner: 3 sets of 20-30 seconds with 60s rest</div>
+          <div class="progression-item">Intermediate: 4 sets of 45-60 seconds with 45s rest</div>
+          <div class="progression-item">Advanced: 5 sets of 60-90 seconds with 30s rest</div>
+          <div class="progression-item">Expert: Add tuck jumps or other plyometric variations</div>
+        </div>
+        
+        <div class="common-mistakes">
+          <h3>Common Mistakes to Avoid</h3>
+          <div class="mistake-item">Landing with straight legs (increases injury risk)</div>
+          <div class="mistake-item">Not using full range of motion in arms and legs</div>
+          <div class="mistake-item">Holding breath during the exercise</div>
+          <div class="mistake-item">Rushing through movements without control</div>
+          <div class="mistake-item">Letting knees collapse inward during landing</div>
+          <div class="mistake-item">Not warming up properly before starting</div>
+        </div>
+        
+        <div class="variations">
+          <h3>Star Jump Variations</h3>
+          <div class="variation-item">Standard Star Jumps - Basic star shape formation</div>
+          <div class="variation-item">Power Star Jumps - Higher jumps with more explosion</div>
+          <div class="variation-item">Half Star Jumps - Smaller range for beginners</div>
+          <div class="variation-item">Star Jacks - Slower pace focusing on form</div>
+          <div class="variation-item">Weighted Star Jumps - Light dumbbells for resistance</div>
+          <div class="variation-item">Star Jump Burpees - Combine with push-up and jump</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Always maintain proper form to prevent injury. Consult a healthcare professional before starting any new exercise program, especially if you have joint issues.</p>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function handleImageError() {
+      console.log("Image failed to load");
+      const img = document.querySelector('img');
+      img.alt = "Star Jumps Exercise - Image not available";
+      
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '100%';
+      placeholder.style.height = '300px';
+      placeholder.style.backgroundColor = '#f0f0f0';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.margin = '0 auto';
+      placeholder.style.borderRadius = '10px';
+      placeholder.innerHTML = '<p style="color: #666; font-size: 1.2rem;">Image not available</p>';
+      
+      img.replaceWith(placeholder);
+    }
+
+    // Jump counter functionality
+    let jumpCount = 0;
+    const counterDisplay = document.getElementById('counter');
+    const incrementBtn = document.getElementById('incrementBtn');
+    const resetCounterBtn = document.getElementById('resetCounterBtn');
+
+    function updateCounterDisplay() {
+      counterDisplay.textContent = jumpCount;
+    }
+
+    incrementBtn.addEventListener('click', () => {
+      jumpCount += 10;
+      updateCounterDisplay();
+    });
+
+    resetCounterBtn.addEventListener('click', () => {
+      jumpCount = 0;
+      updateCounterDisplay();
+    });
+
+    // Interval timer functionality
+    let timerInterval;
+    let seconds = 30;
+    let isRunning = false;
+    let workTime = 30;
+    
+    const timerDisplay = document.getElementById('timer');
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const intervalBtns = document.querySelectorAll('.interval-btn');
+    
+    function updateTimerDisplay() {
+      timerDisplay.textContent = `00:${seconds.toString().padStart(2, '0')}`;
+    }
+    
+    function setWorkTime(time) {
+      workTime = time;
+      seconds = workTime;
+      updateTimerDisplay();
+    }
+    
+    function startTimer() {
+      if (!isRunning) {
+        isRunning = true;
+        timerInterval = setInterval(() => {
+          if (seconds > 0) {
+            seconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            isRunning = false;
+            startBtn.disabled = false;
+            pauseBtn.disabled = true;
+            // Play sound or show notification when timer completes
+            alert("Work interval complete! Take a rest.");
+          }
+        }, 1000);
+        
+        startBtn.disabled = true;
+        pauseBtn.disabled = false;
+      }
+    }
+    
+    function pauseTimer() {
+      if (isRunning) {
+        isRunning = false;
+        clearInterval(timerInterval);
+        
+        startBtn.disabled = false;
+        pauseBtn.disabled = true;
+      }
+    }
+    
+    function resetTimer() {
+      isRunning = false;
+      clearInterval(timerInterval);
+      seconds = workTime;
+      updateTimerDisplay();
+      
+      startBtn.disabled = false;
+      pauseBtn.disabled = true;
+    }
+    
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    resetBtn.addEventListener('click', resetTimer);
+
+    // Interval button functionality
+    intervalBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        intervalBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setWorkTime(parseInt(btn.dataset.time));
+      });
+    });
+
+    function startChallenge() {
+      alert("30-Day Cardio Challenge Started!\n\nWeek 1: 3 sets of 30 seconds\nWeek 2: 4 sets of 45 seconds\nWeek 3: 4 sets of 60 seconds\nWeek 4: 5 sets of 60+ seconds\n\nFocus on maintaining good form throughout!");
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Initialize timer display
+    updateTimerDisplay();
+  </script>
+</body>
+</html>

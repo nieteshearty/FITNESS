@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jumping Rope</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 20px auto;
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      padding: 25px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    h1 {
+      color: #2c3e50;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .exercise-description {
+      color: #7f8c8d;
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .content-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    @media (min-width: 768px) {
+      .content-wrapper {
+        flex-direction: row;
+      }
+      
+      .image-section {
+        flex: 1;
+      }
+      
+      .instructions {
+        flex: 1;
+      }
+    }
+
+    .image-container {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.02);
+    }
+
+    .instructions {
+      background-color: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 1.8rem;
+    }
+
+    .steps {
+      list-style-type: none;
+      counter-reset: step-counter;
+    }
+
+    .steps li {
+      counter-increment: step-counter;
+      margin-bottom: 15px;
+      padding-left: 40px;
+      position: relative;
+    }
+
+    .steps li:before {
+      content: counter(step-counter);
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+
+    .benefits {
+      margin-top: 20px;
+    }
+
+    .benefits h3 {
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+
+    .benefits ul {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .benefits li {
+      margin-bottom: 8px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .benefits li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .my-btn:active {
+      transform: translateY(0);
+    }
+
+    .difficulty {
+      display: inline-block;
+      background-color: #e1f5fe;
+      color: #0288d1;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .variations {
+      margin-top: 25px;
+      background-color: #fff8e1;
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .variations h3 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+    }
+
+    .variation-item {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .variation-item:before {
+      content: "•";
+      color: #ff9800;
+      font-weight: bold;
+      font-size: 1.2rem;
+      position: absolute;
+      left: 10px;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      color: #7f8c8d;
+      font-size: 0.9rem;
+    }
+
+    .workout-tip {
+      background-color: #e8f5e9;
+      border-left: 4px solid #4CAF50;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 0 8px 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <button class="my-btn" onclick="goBack()">
+        <span>←</span> Back to Exercises
+      </button>
+      <h1>Jumping Rope</h1>
+      <p class="exercise-description">An excellent cardiovascular exercise that improves coordination, agility, and endurance.</p>
+      <span class="difficulty">Difficulty: Beginner to Advanced</span>
+    </div>
+
+    <div class="content-wrapper">
+      <div class="image-section">
+        <div class="image-container">
+          <img src="../assets/img/jumping_rope.jpg" alt="Jumping Rope Exercise" onerror="handleImageError()">
+        </div>
+        
+        <div class="workout-tip">
+          <strong>Pro Tip:</strong> Start with 30-second intervals and gradually increase as your endurance improves. Focus on form over speed.
+        </div>
+      </div>
+      
+      <div class="instructions">
+        <h2>How to Jump Rope Properly</h2>
+        <ol class="steps">
+          <li>Hold the rope handles with a firm but relaxed grip.</li>
+          <li>Position the rope behind your heels with your arms extended forward.</li>
+          <li>Keep your elbows close to your body and use your wrists to swing the rope.</li>
+          <li>Jump just high enough to clear the rope (about 1-2 inches off the ground).</li>
+          <li>Land softly on the balls of your feet with knees slightly bent.</li>
+          <li>Maintain an upright posture with your core engaged throughout.</li>
+          <li>Start with basic jumps and progress to more advanced variations.</li>
+        </ol>
+        
+        <div class="benefits">
+          <h3>Benefits of Jumping Rope</h3>
+          <ul>
+            <li>Excellent cardiovascular workout</li>
+            <li>Improves coordination and timing</li>
+            <li>Burns calories efficiently</li>
+            <li>Enhances bone density</li>
+            <li>Portable and inexpensive exercise equipment</li>
+            <li>Can be done almost anywhere</li>
+          </ul>
+        </div>
+        
+        <div class="variations">
+          <h3>Jump Rope Variations</h3>
+          <div class="variation-item">Basic Jump - Standard two-foot jump</div>
+          <div class="variation-item">Alternating Foot - Jogging step while jumping</div>
+          <div class="variation-item">High Knees - Bring knees up high with each jump</div>
+          <div class="variation-item">Double Unders - Rope passes under feet twice per jump</div>
+          <div class="variation-item">Criss-Cross - Cross arms in front with each rotation</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>Always maintain proper form to prevent injury. Consult a fitness professional if you're unsure about any exercise.</p>
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    function handleImageError() {
+      console.log("Image failed to load");
+      const img = document.querySelector('img');
+      img.alt = "Jumping Rope Exercise - Image not available";
+      
+      const placeholder = document.createElement('div');
+      placeholder.style.width = '100%';
+      placeholder.style.height = '300px';
+      placeholder.style.backgroundColor = '#f0f0f0';
+      placeholder.style.display = 'flex';
+      placeholder.style.alignItems = 'center';
+      placeholder.style.justifyContent = 'center';
+      placeholder.style.margin = '0 auto';
+      placeholder.style.borderRadius = '10px';
+      placeholder.innerHTML = '<p style="color: #666; font-size: 1.2rem;">Image not available</p>';
+      
+      img.replaceWith(placeholder);
+    }
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+  </script>
+</body>
+</html>

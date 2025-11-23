@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Diamond Push-ups</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;        
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 12px;     
+      transition: background 0.3s;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+    }
+
+    img {
+      width: 500px;            
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .exercise-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .exercise-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .placeholder {
+      width: 500px;
+      height: 300px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+    }
+
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .muscles-worked {
+      background: #e8f4fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .muscles-worked h3 {
+      color: #2196F3;
+      margin-bottom: 10px;
+    }
+
+    .muscles-worked ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .muscles-worked li {
+      margin-bottom: 5px;
+    }
+
+    .difficulty-level {
+      background: #fff3cd;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #856404;
+    }
+
+    .hand-position-guide {
+      background: #e8f5e8;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: center;
+    }
+
+    .hand-position-guide h3 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .comparison-table th, .comparison-table td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+
+    .comparison-table th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+    }
+
+    .comparison-table tr:nth-child(even) {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="my-btn" onclick="goBack()">Back</button>
+    
+    <!-- Image will be inserted here by JavaScript -->
+    <div id="imageContainer">
+      <div class="placeholder">
+        <p>Loading Diamond Push-ups image...</p>
+      </div>
+    </div>
+    
+    <div class="exercise-title">Diamond Push-ups</div>
+    
+    <div class="difficulty-level">
+      🟡 INTERMEDIATE TO ADVANCED - TRICEPS FOCUS 🟡
+    </div>
+
+    <div class="exercise-description">
+      <strong>Description:</strong> Also known as triangle push-ups, this challenging variation involves placing your hands close together in a diamond shape directly under your chest. This hand position significantly increases triceps engagement while also working the chest and shoulders.
+    </div>
+
+    <div class="hand-position-guide">
+      <h3>Hand Position: Diamond/Triangle Formation</h3>
+      <p>Place thumbs and index fingers together to form a diamond shape<br>
+      Hands should be positioned directly under your sternum (chest bone)</p>
+    </div>
+
+    <div class="exercise-description">
+      <strong>Instructions:</strong><br>
+      1. Start in a plank position with hands close together<br>
+      2. Form a diamond shape with your thumbs and index fingers touching<br>
+      3. Position the diamond directly under your chest/sternum<br>
+      4. Keep your body in a straight line from head to heels<br>
+      5. Lower your chest toward your hands while keeping elbows close to your body<br>
+      6. Go as deep as possible while maintaining proper form<br>
+      7. Push through your palms to return to the starting position<br>
+      8. Squeeze your triceps at the top of the movement
+    </div>
+
+    <div class="muscles-worked">
+      <h3>Muscles Worked:</h3>
+      <ul>
+        <li><strong>Primary:</strong> Triceps Brachii (All Three Heads)</li>
+        <li><strong>Secondary:</strong> Chest (Inner Pectorals)</li>
+        <li><strong>Tertiary:</strong> Anterior Deltoids (Front Shoulders)</li>
+        <li><strong>Stabilizers:</strong> Core, Serratus Anterior, Rotator Cuff</li>
+      </ul>
+    </div>
+
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>Push-up Variation</th>
+          <th>Hand Position</th>
+          <th>Primary Focus</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Wide Push-ups</td>
+          <td>Wider than shoulders</td>
+          <td>Outer Chest</td>
+          <td>Beginner</td>
+        </tr>
+        <tr>
+          <td>Regular Push-ups</td>
+          <td>Shoulder-width</td>
+          <td>Balanced Chest & Triceps</td>
+          <td>Intermediate</td>
+        </tr>
+        <tr>
+          <td>Diamond Push-ups</td>
+          <td>Close (diamond shape)</td>
+          <td>Triceps & Inner Chest</td>
+          <td>Advanced</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="exercise-description">
+      <strong>Technique Tips:</strong><br>
+      • Keep your elbows tucked close to your body throughout the movement<br>
+      • Don't let your elbows flare out to the sides<br>
+      • Maintain a straight body line - don't let your hips sag<br>
+      • Lower your chest to touch your hands or go as deep as comfortable<br>
+      • Breathe in as you lower, breathe out as you push up<br>
+      • Squeeze your triceps hard at the top of each repetition<br>
+      • Start with knees on the ground if regular version is too difficult
+    </div>
+
+    <div class="exercise-description">
+      <strong>Benefits:</strong><br>
+      • Exceptional triceps development and definition<br>
+      • Strengthens the inner chest muscles<br>
+      • Improves pushing strength for sports and daily activities<br>
+      • Enhances mind-muscle connection with triceps<br>
+      • Requires no equipment - pure bodyweight exercise<br>
+      • Builds impressive arm size and strength<br>
+      • Functional strength carryover to pressing movements
+    </div>
+
+    <div class="exercise-description">
+      <strong>Progression Path:</strong><br>
+      1. <strong>Wall Diamond Push-ups</strong> (easiest - for beginners)<br>
+      2. <strong>Incline Diamond Push-ups</strong> (on knees or elevated surface)<br>
+      3. <strong>Regular Diamond Push-ups</strong> (standard version)<br>
+      4. <strong>Decline Diamond Push-ups</strong> (feet elevated - most advanced)<br>
+      5. <strong>Weighted Diamond Push-ups</strong> (with weight vest or plate)
+    </div>
+
+    <div class="exercise-description">
+      <strong>Common Mistakes to Avoid:</strong><br>
+      • Flaring elbows out to the sides (reduces triceps engagement)<br>
+      • Sagging hips or raising hips too high<br>
+      • Not going deep enough in the range of motion<br>
+      • Rushing through repetitions without proper control<br>
+      • Placing hands too far forward or backward<br>
+      • Holding your breath during the movement<br>
+      • Allowing wrists to bend excessively
+    </div>
+
+    <div class="exercise-description">
+      <strong>Safety Considerations:</strong><br>
+      • Warm up your wrists thoroughly before starting<br>
+      • Stop immediately if you feel wrist pain<br>
+      • Ensure proper elbow alignment to prevent joint stress<br>
+      • Start with easier variations if you're new to this exercise<br>
+      • Listen to your body and don't push through sharp pain<br>
+      • Use a mat or soft surface if performing on hard floors
+    </div>
+
+    <!-- Debug info -->
+    <div id="debugInfo" class="error-message" style="display: none;">
+      <!-- Debug information will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    // List of possible image paths to try
+    const imagePaths = [
+      '../assets/img/diamond_push-ups.jpg',
+      '../assets/img/diamond_push-ups.png',
+      '../assets/img/diamond_push-ups.jpeg',
+      '../assets/img/diamond_push-up.jpg',
+      '../assets/img/diamond_pushups.jpg',
+      '../assets/img/diamond_pushup.jpg',
+      '../assets/img/triangle_push-ups.jpg',
+      '../assets/img/triangle_pushups.jpg',
+      'assets/img/diamond_push-ups.jpg',
+      '../../assets/img/diamond_push-ups.jpg',
+      './assets/img/diamond_push-ups.jpg',
+      'diamond_push-ups.jpg',
+      '../img/diamond_push-ups.jpg',
+      '../../img/diamond_push-ups.jpg',
+      '/assets/img/diamond_push-ups.jpg',
+      '/img/diamond_push-ups.jpg'
+    ];
+
+    function tryImagePaths() {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      let currentIndex = 0;
+      
+      function tryNextImage() {
+        if (currentIndex >= imagePaths.length) {
+          // All paths failed
+          showError('All image paths failed. Please check if the image file exists.');
+          return;
+        }
+        
+        const currentPath = imagePaths[currentIndex];
+        const img = new Image();
+        
+        img.onload = function() {
+          // Success - image loaded
+          imageContainer.innerHTML = '';
+          imageContainer.appendChild(img);
+          showSuccess('Image loaded successfully from: ' + currentPath);
+        };
+        
+        img.onerror = function() {
+          // This path failed, try next one
+          currentIndex++;
+          debugInfo.innerHTML = 'Trying: ' + currentPath + ' - Failed<br>' + debugInfo.innerHTML;
+          tryNextImage();
+        };
+        
+        img.src = currentPath;
+        img.alt = 'Diamond Push-ups Exercise';
+        img.style.width = '500px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
+        
+        debugInfo.innerHTML = 'Trying: ' + currentPath + '<br>' + debugInfo.innerHTML;
+        debugInfo.style.display = 'block';
+      }
+      
+      tryNextImage();
+    }
+
+    function showError(message) {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      imageContainer.innerHTML = `
+        <div class="placeholder">
+          <p>Diamond Push-ups Exercise<br><small>Image not available</small></p>
+        </div>
+      `;
+      
+      debugInfo.innerHTML = '<strong>Error:</strong> ' + message + 
+        '<br><br><strong>Tried paths:</strong><br>' + 
+        imagePaths.map(path => '• ' + path).join('<br>') +
+        '<br><br><strong>Solution:</strong> Make sure the image file "diamond_push-ups.jpg" exists in your assets/img folder.';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+    }
+
+    function showSuccess(message) {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = '<strong>Success:</strong> ' + message;
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'success-message';
+    }
+
+    // Try to load image when page loads
+    window.addEventListener('load', function() {
+      tryImagePaths();
+    });
+
+    // Escape key to go back
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Also provide a way to manually reload images
+    function reloadImage() {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = 'Reloading images...';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+      tryImagePaths();
+    }
+
+    // Add reload button for testing
+    const reloadButton = document.createElement('button');
+    reloadButton.textContent = 'Reload Image';
+    reloadButton.className = 'my-btn';
+    reloadButton.style.background = '#007bff';
+    reloadButton.onclick = reloadImage;
+    reloadButton.onmouseover = function() { this.style.background = '#0056b3'; };
+    reloadButton.onmouseout = function() { this.style.background = '#007bff'; };
+    
+    document.querySelector('.container').insertBefore(reloadButton, document.getElementById('imageContainer'));
+  </script>
+</body>
+</html>

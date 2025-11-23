@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Burpees To Broad Jump</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;        
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 12px;     
+      transition: background 0.3s;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+    }
+
+    img {
+      width: 500px;            
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .exercise-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .exercise-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .placeholder {
+      width: 500px;
+      height: 300px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+    }
+
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .benefits-list {
+      background: #e8f4fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .benefits-list h3 {
+      color: #2196F3;
+      margin-bottom: 10px;
+    }
+
+    .benefits-list ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .benefits-list li {
+      margin-bottom: 5px;
+    }
+
+    .intensity-level {
+      background: #fff3cd;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="my-btn" onclick="goBack()">Back</button>
+    
+    <!-- Image will be inserted here by JavaScript -->
+    <div id="imageContainer">
+      <div class="placeholder">
+        <p>Loading Burpees To Broad Jump image...</p>
+      </div>
+    </div>
+    
+    <div class="exercise-title">Burpees To Broad Jump</div>
+    
+    <div class="intensity-level">
+      ⚡ HIGH INTENSITY - ADVANCED EXERCISE ⚡
+    </div>
+
+    <div class="exercise-description">
+      <strong>Description:</strong> An explosive combination exercise that pairs the full-body burpee with a powerful broad jump. This advanced movement builds explosive power, cardiovascular endurance, and total-body strength in one dynamic sequence.
+    </div>
+
+    <div class="exercise-description">
+      <strong>Instructions:</strong><br>
+      1. Start in standing position with feet shoulder-width apart<br>
+      2. Drop into a squat and place your hands on the floor<br>
+      3. Kick your feet back into a plank position<br>
+      4. Perform a push-up (optional for advanced)<br>
+      5. Quickly bring your feet back to squat position<br>
+      6. Explode upward into a powerful broad jump forward<br>
+      7. Land softly with knees bent to absorb impact<br>
+      8. Immediately reset and repeat the sequence
+    </div>
+
+    <div class="benefits-list">
+      <h3>Key Benefits:</h3>
+      <ul>
+        <li><strong>Explosive Power:</strong> Develops fast-twitch muscle fibers</li>
+        <li><strong>Cardiovascular Endurance:</strong> High-intensity conditioning</li>
+        <li><strong>Full-Body Strength:</strong> Engages chest, arms, core, and legs</li>
+        <li><strong>Plyometric Training:</strong> Improves jumping ability and power</li>
+        <li><strong>Metabolic Boost:</strong> Burns maximum calories in minimal time</li>
+        <li><strong>Athletic Performance:</strong> Enhances sports-specific movements</li>
+      </ul>
+    </div>
+
+    <div class="exercise-description">
+      <strong>Technique Tips:</strong><br>
+      • Maintain momentum throughout the entire sequence<br>
+      • Explode powerfully from the squat into the broad jump<br>
+      • Use your arms to generate additional jumping power<br>
+      • Land softly with bent knees to protect your joints<br>
+      • Keep your core tight during the plank and jump phases<br>
+      • Breathe consistently - exhale on the exertion phases<br>
+      • Start with fewer reps and focus on perfect form
+    </div>
+
+    <div class="exercise-description">
+      <strong>Progression & Variations:</strong><br>
+      • <strong>Beginner:</strong> Remove the push-up and focus on smooth transitions<br>
+      • <strong>Intermediate:</strong> Add the push-up for full burpee<br>
+      • <strong>Advanced:</strong> Add a tuck jump after the broad jump<br>
+      • <strong>Elite:</strong> Wear a weighted vest for resistance<br>
+      • <strong>Alternative:</strong> Substitute broad jump with vertical jump
+    </div>
+
+    <div class="exercise-description">
+      <strong>Safety Considerations:</strong><br>
+      • Ensure adequate space for the broad jump<br>
+      • Use a non-slip surface for the burpee portion<br>
+      • Land softly to minimize joint impact<br>
+      • Stop if you feel any pain in wrists, knees, or back<br>
+      • Warm up thoroughly before attempting this exercise<br>
+      • Stay hydrated during high-intensity intervals
+    </div>
+
+    <!-- Debug info -->
+    <div id="debugInfo" class="error-message" style="display: none;">
+      <!-- Debug information will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    // List of possible image paths to try
+    const imagePaths = [
+      '../assets/img/burpees_to_broad_jump.jpg',
+      '../assets/img/burpees_to_broad_jump.png',
+      '../assets/img/burpees_to_broad_jump.jpeg',
+      '../assets/img/burpee_broad_jump.jpg',
+      '../assets/img/burpee_to_broad_jump.jpg',
+      'assets/img/burpees_to_broad_jump.jpg',
+      '../../assets/img/burpees_to_broad_jump.jpg',
+      './assets/img/burpees_to_broad_jump.jpg',
+      'burpees_to_broad_jump.jpg',
+      '../img/burpees_to_broad_jump.jpg',
+      '../../img/burpees_to_broad_jump.jpg',
+      '/assets/img/burpees_to_broad_jump.jpg',
+      '/img/burpees_to_broad_jump.jpg'
+    ];
+
+    function tryImagePaths() {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      let currentIndex = 0;
+      
+      function tryNextImage() {
+        if (currentIndex >= imagePaths.length) {
+          // All paths failed
+          showError('All image paths failed. Please check if the image file exists.');
+          return;
+        }
+        
+        const currentPath = imagePaths[currentIndex];
+        const img = new Image();
+        
+        img.onload = function() {
+          // Success - image loaded
+          imageContainer.innerHTML = '';
+          imageContainer.appendChild(img);
+          showSuccess('Image loaded successfully from: ' + currentPath);
+        };
+        
+        img.onerror = function() {
+          // This path failed, try next one
+          currentIndex++;
+          debugInfo.innerHTML = 'Trying: ' + currentPath + ' - Failed<br>' + debugInfo.innerHTML;
+          tryNextImage();
+        };
+        
+        img.src = currentPath;
+        img.alt = 'Burpees To Broad Jump Exercise';
+        img.style.width = '500px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
+        
+        debugInfo.innerHTML = 'Trying: ' + currentPath + '<br>' + debugInfo.innerHTML;
+        debugInfo.style.display = 'block';
+      }
+      
+      tryNextImage();
+    }
+
+    function showError(message) {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      imageContainer.innerHTML = `
+        <div class="placeholder">
+          <p>Burpees To Broad Jump Exercise<br><small>Image not available</small></p>
+        </div>
+      `;
+      
+      debugInfo.innerHTML = '<strong>Error:</strong> ' + message + 
+        '<br><br><strong>Tried paths:</strong><br>' + 
+        imagePaths.map(path => '• ' + path).join('<br>') +
+        '<br><br><strong>Solution:</strong> Make sure the image file "burpees_to_broad_jump.jpg" exists in your assets/img folder.';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+    }
+
+    function showSuccess(message) {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = '<strong>Success:</strong> ' + message;
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'success-message';
+    }
+
+    // Try to load image when page loads
+    window.addEventListener('load', function() {
+      tryImagePaths();
+    });
+
+    // Escape key to go back
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Also provide a way to manually reload images
+    function reloadImage() {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = 'Reloading images...';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+      tryImagePaths();
+    }
+
+    // Add reload button for testing
+    const reloadButton = document.createElement('button');
+    reloadButton.textContent = 'Reload Image';
+    reloadButton.className = 'my-btn';
+    reloadButton.style.background = '#007bff';
+    reloadButton.onclick = reloadImage;
+    reloadButton.onmouseover = function() { this.style.background = '#0056b3'; };
+    reloadButton.onmouseout = function() { this.style.background = '#007bff'; };
+    
+    document.querySelector('.container').insertBefore(reloadButton, document.getElementById('imageContainer'));
+  </script>
+</body>
+</html>

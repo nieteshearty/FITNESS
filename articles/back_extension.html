@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Back Extension</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;        
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 12px;     
+      transition: background 0.3s;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+    }
+
+    img {
+      width: 500px;            
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .exercise-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .exercise-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .placeholder {
+      width: 500px;
+      height: 300px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+    }
+
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="my-btn" onclick="goBack()">Back</button>
+    
+    <!-- Image will be inserted here by JavaScript -->
+    <div id="imageContainer">
+      <div class="placeholder">
+        <p>Loading Back Extension image...</p>
+      </div>
+    </div>
+    
+    <div class="exercise-title">Back Extension</div>
+    <div class="exercise-description">
+      <strong>Description:</strong> An excellent exercise for strengthening the lower back muscles, glutes, and hamstrings. Helps improve posture and prevent back pain.
+    </div>
+    <div class="exercise-description">
+      <strong>Instructions:</strong><br>
+      1. Lie face down on a mat with legs straight<br>
+      2. Place hands behind your head or crossed over your chest<br>
+      3. Engage your core and glutes<br>
+      4. Slowly lift your chest off the floor<br>
+      5. Keep your neck in a neutral position<br>
+      6. Hold for 1-2 seconds at the top<br>
+      7. Lower back down with control<br>
+      8. Repeat for desired repetitions
+    </div>
+    <div class="exercise-description">
+      <strong>Tips:</strong><br>
+      • Don't hyperextend your back<br>
+      • Move slowly and with control<br>
+      • Focus on using your back muscles, not momentum<br>
+      • Keep your gaze down to maintain neck alignment
+    </div>
+
+    <!-- Debug info -->
+    <div id="debugInfo" class="error-message" style="display: none;">
+      <!-- Debug information will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    // List of possible image paths to try
+    const imagePaths = [
+      '../assets/img/back_extension.jpg',
+      '../assets/img/back_extension.png',
+      '../assets/img/back_extension.jpeg',
+      'assets/img/back_extension.jpg',
+      '../../assets/img/back_extension.jpg',
+      './assets/img/back_extension.jpg',
+      'back_extension.jpg',
+      '../img/back_extension.jpg',
+      '../../img/back_extension.jpg',
+      '/assets/img/back_extension.jpg',
+      '/img/back_extension.jpg'
+    ];
+
+    function tryImagePaths() {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      let currentIndex = 0;
+      
+      function tryNextImage() {
+        if (currentIndex >= imagePaths.length) {
+          // All paths failed
+          showError('All image paths failed. Please check if the image file exists.');
+          return;
+        }
+        
+        const currentPath = imagePaths[currentIndex];
+        const img = new Image();
+        
+        img.onload = function() {
+          // Success - image loaded
+          imageContainer.innerHTML = '';
+          imageContainer.appendChild(img);
+          showSuccess('Image loaded successfully from: ' + currentPath);
+        };
+        
+        img.onerror = function() {
+          // This path failed, try next one
+          currentIndex++;
+          debugInfo.innerHTML = 'Trying: ' + currentPath + ' - Failed<br>' + debugInfo.innerHTML;
+          tryNextImage();
+        };
+        
+        img.src = currentPath;
+        img.alt = 'Back Extension Exercise';
+        img.style.width = '500px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
+        
+        debugInfo.innerHTML = 'Trying: ' + currentPath + '<br>' + debugInfo.innerHTML;
+        debugInfo.style.display = 'block';
+      }
+      
+      tryNextImage();
+    }
+
+    function showError(message) {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      imageContainer.innerHTML = `
+        <div class="placeholder">
+          <p>Back Extension Exercise<br><small>Image not available</small></p>
+        </div>
+      `;
+      
+      debugInfo.innerHTML = '<strong>Error:</strong> ' + message + 
+        '<br><br><strong>Tried paths:</strong><br>' + 
+        imagePaths.map(path => '• ' + path).join('<br>') +
+        '<br><br><strong>Solution:</strong> Make sure the image file "back_extension.jpg" exists in your assets/img folder.';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+    }
+
+    function showSuccess(message) {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = '<strong>Success:</strong> ' + message;
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'success-message';
+    }
+
+    // Try to load image when page loads
+    window.addEventListener('load', function() {
+      tryImagePaths();
+    });
+
+    // Escape key to go back
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Also provide a way to manually reload images
+    function reloadImage() {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = 'Reloading images...';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+      tryImagePaths();
+    }
+
+    // Add reload button for testing
+    const reloadButton = document.createElement('button');
+    reloadButton.textContent = 'Reload Image';
+    reloadButton.className = 'my-btn';
+    reloadButton.style.background = '#007bff';
+    reloadButton.onclick = reloadImage;
+    reloadButton.onmouseover = function() { this.style.background = '#0056b3'; };
+    reloadButton.onmouseout = function() { this.style.background = '#007bff'; };
+    
+    document.querySelector('.container').insertBefore(reloadButton, document.getElementById('imageContainer'));
+  </script>
+</body>
+</html>

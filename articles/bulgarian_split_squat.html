@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bulgarian Split Squat</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;        
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 12px;     
+      transition: background 0.3s;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+    }
+
+    img {
+      width: 500px;            
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .exercise-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .exercise-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .placeholder {
+      width: 500px;
+      height: 300px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+    }
+
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .muscles-worked {
+      background: #e8f4fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .muscles-worked h3 {
+      color: #2196F3;
+      margin-bottom: 10px;
+    }
+
+    .muscles-worked ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .muscles-worked li {
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="my-btn" onclick="goBack()">Back</button>
+    
+    <!-- Image will be inserted here by JavaScript -->
+    <div id="imageContainer">
+      <div class="placeholder">
+        <p>Loading Bulgarian Split Squat image...</p>
+      </div>
+    </div>
+    
+    <div class="exercise-title">Bulgarian Split Squat</div>
+    <div class="exercise-description">
+      <strong>Description:</strong> A unilateral leg exercise where one leg is elevated behind you on a bench or chair. This exercise builds single-leg strength, improves balance, and targets the quads, glutes, and hamstrings.
+    </div>
+
+    <div class="exercise-description">
+      <strong>Instructions:</strong><br>
+      1. Stand about 2 feet in front of a bench or chair<br>
+      2. Place the top of your back foot on the bench behind you<br>
+      3. Keep your front foot flat on the ground<br>
+      4. Maintain an upright torso throughout the movement<br>
+      5. Lower your body until your front thigh is parallel to the ground<br>
+      6. Keep your front knee aligned with your ankle (don't let it go past toes)<br>
+      7. Push through your front heel to return to starting position<br>
+      8. Complete all reps on one side before switching legs
+    </div>
+
+    <div class="muscles-worked">
+      <h3>Muscles Worked:</h3>
+      <ul>
+        <li><strong>Primary:</strong> Quadriceps, Glutes</li>
+        <li><strong>Secondary:</strong> Hamstrings, Calves</li>
+        <li><strong>Stabilizers:</strong> Core, Hip Flexors</li>
+      </ul>
+    </div>
+
+    <div class="exercise-description">
+      <strong>Tips for Proper Form:</strong><br>
+      • Find the right distance from the bench - not too close or far<br>
+      • Keep your torso upright - don't lean forward excessively<br>
+      • Maintain balance by focusing on a fixed point in front of you<br>
+      • Control the descent - don't drop quickly<br>
+      • Push through your front heel to engage glutes<br>
+      • Keep your core tight throughout the movement<br>
+      • Start with bodyweight only to master the form
+    </div>
+
+    <div class="exercise-description">
+      <strong>Common Mistakes to Avoid:</strong><br>
+      • Letting the front knee cave inward<br>
+      • Allowing the front knee to go past the toes<br>
+      • Leaning too far forward with the torso<br>
+      • Using momentum instead of controlled movement<br>
+      • Not going deep enough in the squat<br>
+      • Rushing through the repetitions
+    </div>
+
+    <!-- Debug info -->
+    <div id="debugInfo" class="error-message" style="display: none;">
+      <!-- Debug information will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    // List of possible image paths to try
+    const imagePaths = [
+      '../assets/img/bulgarian_split_squat.jpg',
+      '../assets/img/bulgarian_split_squat.png',
+      '../assets/img/bulgarian_split_squat.jpeg',
+      '../assets/img/bulgarian_squat.jpg',
+      'assets/img/bulgarian_split_squat.jpg',
+      '../../assets/img/bulgarian_split_squat.jpg',
+      './assets/img/bulgarian_split_squat.jpg',
+      'bulgarian_split_squat.jpg',
+      '../img/bulgarian_split_squat.jpg',
+      '../../img/bulgarian_split_squat.jpg',
+      '/assets/img/bulgarian_split_squat.jpg',
+      '/img/bulgarian_split_squat.jpg'
+    ];
+
+    function tryImagePaths() {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      let currentIndex = 0;
+      
+      function tryNextImage() {
+        if (currentIndex >= imagePaths.length) {
+          // All paths failed
+          showError('All image paths failed. Please check if the image file exists.');
+          return;
+        }
+        
+        const currentPath = imagePaths[currentIndex];
+        const img = new Image();
+        
+        img.onload = function() {
+          // Success - image loaded
+          imageContainer.innerHTML = '';
+          imageContainer.appendChild(img);
+          showSuccess('Image loaded successfully from: ' + currentPath);
+        };
+        
+        img.onerror = function() {
+          // This path failed, try next one
+          currentIndex++;
+          debugInfo.innerHTML = 'Trying: ' + currentPath + ' - Failed<br>' + debugInfo.innerHTML;
+          tryNextImage();
+        };
+        
+        img.src = currentPath;
+        img.alt = 'Bulgarian Split Squat Exercise';
+        img.style.width = '500px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
+        
+        debugInfo.innerHTML = 'Trying: ' + currentPath + '<br>' + debugInfo.innerHTML;
+        debugInfo.style.display = 'block';
+      }
+      
+      tryNextImage();
+    }
+
+    function showError(message) {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      imageContainer.innerHTML = `
+        <div class="placeholder">
+          <p>Bulgarian Split Squat Exercise<br><small>Image not available</small></p>
+        </div>
+      `;
+      
+      debugInfo.innerHTML = '<strong>Error:</strong> ' + message + 
+        '<br><br><strong>Tried paths:</strong><br>' + 
+        imagePaths.map(path => '• ' + path).join('<br>') +
+        '<br><br><strong>Solution:</strong> Make sure the image file "bulgarian_split_squat.jpg" exists in your assets/img folder.';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+    }
+
+    function showSuccess(message) {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = '<strong>Success:</strong> ' + message;
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'success-message';
+    }
+
+    // Try to load image when page loads
+    window.addEventListener('load', function() {
+      tryImagePaths();
+    });
+
+    // Escape key to go back
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Also provide a way to manually reload images
+    function reloadImage() {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = 'Reloading images...';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+      tryImagePaths();
+    }
+
+    // Add reload button for testing
+    const reloadButton = document.createElement('button');
+    reloadButton.textContent = 'Reload Image';
+    reloadButton.className = 'my-btn';
+    reloadButton.style.background = '#007bff';
+    reloadButton.onclick = reloadImage;
+    reloadButton.onmouseover = function() { this.style.background = '#0056b3'; };
+    reloadButton.onmouseout = function() { this.style.background = '#007bff'; };
+    
+    document.querySelector('.container').insertBefore(reloadButton, document.getElementById('imageContainer'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Login | RM's FITSPHERE</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #f5f0e6; /* Beige */
+        font-family: Arial, sans-serif;
+    }
+    .login-container {
+        width: 380px;
+        margin: 80px auto;
+        background: #2e2e2e; /* Dark gray */
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        color: white;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        font-weight: 600;
+        color: #ffffff;
+    }
+    label {
+        font-size: 14px;
+        margin-top: 10px;
+        display: block;
+    }
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: none;
+        background: #3d3d3d;
+        color: white;
+        font-size: 14px;
+    }
+    input:focus {
+        outline: 2px solid #000; /* Black */
+    }
+    .btn-login {
+        margin-top: 25px;
+        width: 100%;
+        padding: 12px;
+        background: #000; /* Black */
+        color: beige;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    .btn-login:hover {
+        background: #1a1a1a;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>RM's FITSPHERE<br>Admin Login</h2>
+
+    <form action="#">
+        <label>Email</label>
+        <input type="email" placeholder="Enter admin email" required>
+
+        <label>Password</label>
+        <input type="password" placeholder="Enter password" required>
+
+        <button class="btn-login">Login</button>
+    </form>
+</div>
+
+</body>
+</html>

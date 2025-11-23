@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cobra Push-ups</title>
+  <style>
+    .container {
+      max-width: 600px;
+      margin: 10px auto;
+      text-align: center;        
+    }
+
+    .my-btn {
+      background: #4CAF50;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-bottom: 12px;     
+      transition: background 0.3s;
+    }
+
+    .my-btn:hover {
+      background: #45a049;
+    }
+
+    img {
+      width: 500px;            
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px solid #ddd;
+    }
+
+    .exercise-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .exercise-description {
+      font-size: 16px;
+      color: #666;
+      line-height: 1.5;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .placeholder {
+      width: 500px;
+      height: 300px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      border-radius: 10px;
+      border: 2px dashed #ccc;
+    }
+
+    .error-message {
+      background: #f8d7da;
+      color: #721c24;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .success-message {
+      background: #d4edda;
+      color: #155724;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+      text-align: left;
+    }
+
+    .muscles-worked {
+      background: #e8f4fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 15px 0;
+      text-align: left;
+    }
+
+    .muscles-worked h3 {
+      color: #2196F3;
+      margin-bottom: 10px;
+    }
+
+    .muscles-worked ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .muscles-worked li {
+      margin-bottom: 5px;
+    }
+
+    .difficulty-level {
+      background: #d4edda;
+      padding: 10px;
+      border-radius: 8px;
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      color: #155724;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="my-btn" onclick="goBack()">Back</button>
+    
+    <!-- Image will be inserted here by JavaScript -->
+    <div id="imageContainer">
+      <div class="placeholder">
+        <p>Loading Cobra Push-ups image...</p>
+      </div>
+    </div>
+    
+    <div class="exercise-title">Cobra Push-ups</div>
+    
+    <div class="difficulty-level">
+      🟢 BEGINNER TO INTERMEDIATE - SPINAL EXTENSION FOCUS 🟢
+    </div>
+
+    <div class="exercise-description">
+      <strong>Description:</strong> A unique push-up variation that combines upper body strength with spinal extension. This exercise targets the chest and triceps while also engaging the back extensors and improving spinal mobility.
+    </div>
+
+    <div class="exercise-description">
+      <strong>Instructions:</strong><br>
+      1. Start in a plank position with hands under shoulders<br>
+      2. Lower your chest toward the floor as in a regular push-up<br>
+      3. Instead of pushing straight back up, push your chest forward and upward<br>
+      4. Allow your hips to sink toward the floor as you extend your spine<br>
+      5. Keep your elbows slightly bent during the spinal extension<br>
+      6. Hold the cobra position for 1-2 seconds<br>
+      7. Reverse the movement back to plank position<br>
+      8. Repeat for desired repetitions
+    </div>
+
+    <div class="muscles-worked">
+      <h3>Muscles Worked:</h3>
+      <ul>
+        <li><strong>Primary:</strong> Chest, Triceps, Back Extensors</li>
+        <li><strong>Secondary:</strong> Shoulders, Core</li>
+        <li><strong>Mobility:</strong> Spinal extensors, Hip flexors</li>
+      </ul>
+    </div>
+
+    <div class="exercise-description">
+      <strong>Technique Tips:</strong><br>
+      • Keep your neck in a neutral position - don't crank it backward<br>
+      • Move slowly and with control throughout the entire range<br>
+      • Focus on extending through your upper and mid-back<br>
+      • Keep your glutes engaged to protect your lower back<br>
+      • Breathe in as you extend into the cobra position<br>
+      • Breathe out as you return to the starting position<br>
+      • Start with a small range of motion and gradually increase
+    </div>
+
+    <div class="exercise-description">
+      <strong>Benefits:</strong><br>
+      • Improves spinal mobility and extension<br>
+      • Strengthens the posterior chain (back extensors)<br>
+      • Develops chest and triceps strength<br>
+      • Counters forward head posture from desk work<br>
+      • Enhances mind-muscle connection with back muscles<br>
+      • Provides a dynamic stretch for the abdominals and hip flexors<br>
+      • Can help alleviate upper back stiffness
+    </div>
+
+    <div class="exercise-description">
+      <strong>Common Mistakes to Avoid:</strong><br>
+      • Overextending the neck backward<br>
+      • Using momentum instead of controlled movement<br>
+      • Allowing the hips to sag excessively<br>
+      • Rushing through the spinal extension phase<br>
+      • Not engaging the core during the movement<br>
+      • Pushing beyond comfortable range of motion<br>
+      • Holding your breath during the exercise
+    </div>
+
+    <div class="exercise-description">
+      <strong>Modifications:</strong><br>
+      • <strong>Easier:</strong> Perform from knees instead of toes<br>
+      • <strong>Easier:</strong> Reduce the range of spinal extension<br>
+      • <strong>Harder:</strong> Add a pause at the peak extension<br>
+      • <strong>Harder:</strong> Perform on an unstable surface<br>
+      • <strong>Alternative:</strong> Combine with other push-up variations in a circuit
+    </div>
+
+    <!-- Debug info -->
+    <div id="debugInfo" class="error-message" style="display: none;">
+      <!-- Debug information will appear here -->
+    </div>
+  </div>
+
+  <script>
+    function goBack() {
+      window.history.back();
+    }
+
+    // List of possible image paths to try
+    const imagePaths = [
+      '../assets/img/cobra_push-up.jpg',
+      '../assets/img/cobra_push-up.png',
+      '../assets/img/cobra_push-up.jpeg',
+      '../assets/img/cobra_push-ups.jpg',
+      '../assets/img/cobra_pushup.jpg',
+      '../assets/img/cobra_pushups.jpg',
+      'assets/img/cobra_push-up.jpg',
+      '../../assets/img/cobra_push-up.jpg',
+      './assets/img/cobra_push-up.jpg',
+      'cobra_push-up.jpg',
+      '../img/cobra_push-up.jpg',
+      '../../img/cobra_push-up.jpg',
+      '/assets/img/cobra_push-up.jpg',
+      '/img/cobra_push-up.jpg'
+    ];
+
+    function tryImagePaths() {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      let currentIndex = 0;
+      
+      function tryNextImage() {
+        if (currentIndex >= imagePaths.length) {
+          // All paths failed
+          showError('All image paths failed. Please check if the image file exists.');
+          return;
+        }
+        
+        const currentPath = imagePaths[currentIndex];
+        const img = new Image();
+        
+        img.onload = function() {
+          // Success - image loaded
+          imageContainer.innerHTML = '';
+          imageContainer.appendChild(img);
+          showSuccess('Image loaded successfully from: ' + currentPath);
+        };
+        
+        img.onerror = function() {
+          // This path failed, try next one
+          currentIndex++;
+          debugInfo.innerHTML = 'Trying: ' + currentPath + ' - Failed<br>' + debugInfo.innerHTML;
+          tryNextImage();
+        };
+        
+        img.src = currentPath;
+        img.alt = 'Cobra Push-ups Exercise';
+        img.style.width = '500px';
+        img.style.height = 'auto';
+        img.style.display = 'block';
+        img.style.margin = '0 auto';
+        img.style.borderRadius = '10px';
+        
+        debugInfo.innerHTML = 'Trying: ' + currentPath + '<br>' + debugInfo.innerHTML;
+        debugInfo.style.display = 'block';
+      }
+      
+      tryNextImage();
+    }
+
+    function showError(message) {
+      const imageContainer = document.getElementById('imageContainer');
+      const debugInfo = document.getElementById('debugInfo');
+      
+      imageContainer.innerHTML = `
+        <div class="placeholder">
+          <p>Cobra Push-ups Exercise<br><small>Image not available</small></p>
+        </div>
+      `;
+      
+      debugInfo.innerHTML = '<strong>Error:</strong> ' + message + 
+        '<br><br><strong>Tried paths:</strong><br>' + 
+        imagePaths.map(path => '• ' + path).join('<br>') +
+        '<br><br><strong>Solution:</strong> Make sure the image file "cobra_push-up.jpg" exists in your assets/img folder.';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+    }
+
+    function showSuccess(message) {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = '<strong>Success:</strong> ' + message;
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'success-message';
+    }
+
+    // Try to load image when page loads
+    window.addEventListener('load', function() {
+      tryImagePaths();
+    });
+
+    // Escape key to go back
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        goBack();
+      }
+    });
+
+    // Also provide a way to manually reload images
+    function reloadImage() {
+      const debugInfo = document.getElementById('debugInfo');
+      debugInfo.innerHTML = 'Reloading images...';
+      debugInfo.style.display = 'block';
+      debugInfo.className = 'error-message';
+      tryImagePaths();
+    }
+
+    // Add reload button for testing
+    const reloadButton = document.createElement('button');
+    reloadButton.textContent = 'Reload Image';
+    reloadButton.className = 'my-btn';
+    reloadButton.style.background = '#007bff';
+    reloadButton.onclick = reloadImage;
+    reloadButton.onmouseover = function() { this.style.background = '#0056b3'; };
+    reloadButton.onmouseout = function() { this.style.background = '#007bff'; };
+    
+    document.querySelector('.container').insertBefore(reloadButton, document.getElementById('imageContainer'));
+  </script>
+</body>
+</html>
