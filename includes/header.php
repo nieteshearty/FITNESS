@@ -134,7 +134,8 @@ img {
 
 /* Features */
 .features {
-    background-color: #f1e7d7; /* slightly darker beige section */
+    background-color: #8b5a2b; /* warm brown section background */
+    color: #f9f3e8; /* light text for contrast */
     padding: 3rem 0;
 }
 

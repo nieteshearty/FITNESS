@@ -1,9 +1,6 @@
 -- SQL schema for Home Fitness website
-
--- Create database
-CREATE DATABASE IF NOT EXISTS `fitness_db` CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
-
-USE `fitness_db`;
+-- NOTE: First select or create the database (e.g. fitness_db) in phpMyAdmin,
+-- then run this script to create the tables inside that database.
 
 -- Table for storing contact form messages
 CREATE TABLE IF NOT EXISTS `contact_messages` (
