@@ -1,12 +1,11 @@
 <?php
-$host = '127.0.0.1';
-$port = '3306'; // default MySQL port in XAMPP
+$host = 'localhost';
 $db   = 'fitness_db';
 $user = 'root';
 $pass = '';
 $charset = 'utf8mb4';
 
-$dsn = "mysql:host=$host;port=$port;dbname=$db;charset=$charset";
+$dsn = "mysql:host=$host;dbname=$db;charset=$charset";
 
 $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
